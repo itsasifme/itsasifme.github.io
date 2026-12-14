@@ -807,7 +807,8 @@
         // Initialize Particles
         function initParticles() {
             particles = [];
-            const numParticles = Math.floor(width / 10); // Density based on width
+            // Density follows the screen width, capped so big screens stay smooth
+            const numParticles = Math.min(Math.floor(width / 15), 90);
             for (let i = 0; i < numParticles; i++) {
                 particles.push(new Particle());
             }
@@ -828,7 +829,7 @@
             const isDark = html.classList.contains('dark');
             const lineColor = isDark ? '255, 255, 255' : '37, 99, 235'; // White vs Blue
 
-            particles.forEach(p => {
+            particles.forEach((p, i) => {
                 p.update();
                 p.draw();
 
@@ -847,8 +848,10 @@
                     }
                 }
 
-                // Connect to Nearby Particles (Optional: for fuller net effect)
-                particles.forEach(p2 => {
+                // Connect to nearby particles. Only check the ones after this one,
+                // so each pair is checked once, not twice.
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
                     const dx = p.x - p2.x;
                     const dy = p.y - p2.y;
                     const dist = Math.sqrt(dx*dx + dy*dy);
@@ -859,7 +862,7 @@
                         ctx.lineTo(p2.x, p2.y);
                         ctx.stroke();
                     }
-                });
+                }
             });
 
             requestAnimationFrame(animate);
@@ -868,7 +871,12 @@
         // Event Listeners
         window.addEventListener('resize', resize);
         resize();
-        animate();
+        // Keep the background still for people who ask for less motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            particles.forEach(p => p.draw());
+        } else {
+            animate();
+        }
 
     </script>
 </body>
