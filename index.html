@@ -163,6 +163,10 @@
             border-top: 4px solid !important;
             border-top-color: rgb(168 85 247 / var(--tw-border-opacity, 1)) !important; 
         }
+
+        /* Black brand icons would vanish on the dark background */
+        .dark .devicon-github-original.colored,
+        .dark .devicon-slack-plain.colored { color: #ffffff !important; }
     </style>
 
     <!-- Built from src/input.css with Tailwind. Run npm run build after changing classes.
