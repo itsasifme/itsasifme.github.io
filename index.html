@@ -101,6 +101,11 @@
             
             border-radius: 16px !important;
             transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s !important;
+
+            /* Give each card its own layer from the start. Without it, Chrome and Edge
+               can drop the content of the cards next to a hovered one, because the
+               hover scale forces the blurred layers to be rebuilt. */
+            will-change: transform;
         }
 
         /* Dark Mode Variant */
