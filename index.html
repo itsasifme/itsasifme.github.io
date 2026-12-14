@@ -19,7 +19,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="https://s3.ap-south-1.amazonaws.com/itsasif.me/favicon.ico">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     
@@ -31,25 +30,6 @@
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        primary: '#2563eb', // Blue-600
-                        secondary: '#1e293b', // Slate-800
-                        dark: '#0f172a',
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
-                        'badge': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-                    }
-                }
-            }
-        }
-    </script>
     
     <style>
 
@@ -184,6 +164,10 @@
             border-top-color: rgb(168 85 247 / var(--tw-border-opacity, 1)) !important; 
         }
     </style>
+
+    <!-- Built from src/input.css with Tailwind. Run npm run build after changing classes.
+         It loads after the style block above, the same order the Tailwind CDN used. -->
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-primary selection:text-white overflow-x-hidden transition-colors duration-300">
 
