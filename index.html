@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth cursor-none">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,27 +40,6 @@
     </script>
     
     <style>
-        /* Hide Default Cursor */
-        *, *::before, *::after { cursor: none !important; }
-
-        /* Custom Cursor Elements */
-        .cursor-dot, .cursor-outline {
-            position: fixed;
-            top: 0; left: 0;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            z-index: 9999;
-            pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: #0f172a; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid #0f172a; transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s; }
-        
-        /* Dark Mode Cursor */
-        .dark .cursor-dot { background-color: #ffffff; }
-        .dark .cursor-outline { border-color: #ffffff; }
-        
-        /* Hover State */
-        body.hovering .cursor-outline { width: 60px; height: 60px; background-color: rgba(37, 99, 235, 0.1); border-color: transparent; }
 
         /* Canvas Background */
         #network-canvas {
@@ -192,8 +171,6 @@
 
     <canvas id="network-canvas"></canvas>
 
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-outline" id="cursor-outline"></div>
 
     <nav x-data="{ open: false }" class="fixed w-full z-50 bg-white/10 dark:bg-black/20 backdrop-blur-xl border-b border-white/20 dark:border-white/5 transition-all duration-300"
          data-aos="fade-down" data-aos-duration="800">
@@ -893,24 +870,6 @@
         resize();
         animate();
 
-        // Cursor Logic
-        const cursorDot = document.getElementById("cursor-dot");
-        const cursorOutline = document.getElementById("cursor-outline");
-
-        window.addEventListener("mousemove", (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            cursorOutline.style.left = `${posX}px`;
-            cursorOutline.style.top = `${posY}px`;
-        });
-
-        const hoverTargets = document.querySelectorAll("a, button, input, .skill-card");
-        hoverTargets.forEach(target => {
-            target.addEventListener("mouseenter", () => document.body.classList.add("hovering"));
-            target.addEventListener("mouseleave", () => document.body.classList.remove("hovering"));
-        });
     </script>
 </body>
 </html>
