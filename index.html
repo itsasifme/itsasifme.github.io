@@ -33,6 +33,10 @@
     
     <style>
 
+        /* Cards that slide in from the side start off screen. Clip them on
+           both html and body, or phones widen the page to fit them. */
+        html, body { overflow-x: clip; }
+
         /* Canvas Background */
         #network-canvas {
             position: fixed;
