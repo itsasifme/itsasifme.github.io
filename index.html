@@ -228,7 +228,7 @@
                     <a href="#arsenal" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition">Skills</a>
                     <a href="#education" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition">Background</a>
                     
-                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition focus:outline-none">
+                    <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition focus:outline-none">
                         <i id="theme-toggle-light-icon" class="fas fa-sun text-yellow-400 hidden text-lg"></i>
                         <i id="theme-toggle-dark-icon" class="fas fa-moon text-slate-500 hidden text-lg"></i>
                     </button>
@@ -236,11 +236,11 @@
                     <a href="#contact" class="px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-primary text-white font-medium hover:bg-primary dark:hover:bg-blue-700 transition shadow-lg shadow-blue-500/20 transform hover:-translate-y-0.5">Contact Me</a>
                 </div>
                 <div class="lg:hidden flex items-center gap-4">
-                    <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <button id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                         <i id="theme-toggle-light-icon-mobile" class="fas fa-sun text-yellow-400 hidden"></i>
                         <i id="theme-toggle-dark-icon-mobile" class="fas fa-moon text-slate-500 hidden"></i>
                     </button>
-                    <button @click="open = !open" class="text-slate-800 dark:text-white focus:outline-none">
+                    <button @click="open = !open" type="button" aria-label="Open menu" :aria-expanded="open.toString()" class="text-slate-800 dark:text-white focus:outline-none">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
                 </div>
@@ -501,12 +501,12 @@
                             <span class="text-xs font-bold text-purple-600 dark:text-purple-400 bg-purple-50/50 dark:bg-purple-900/30 px-2 py-1 rounded">API Dev</span>
                         </div>
                         <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-1">
-                            Backend API for official airline app. Implemented OAuth2.0 and payment gateways.
+                            Backend API for official airline app. Implemented OAuth 2.0 and payment gateways.
                         </p>
                         <div class="flex flex-wrap gap-2">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="devicon-laravel-original colored text-sm"></i>Laravel</span>
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="devicon-firebase-plain colored text-sm"></i>Firebase</span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-key text-sm text-slate-500 dark:text-slate-400"></i>OAuth2</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-key text-sm text-slate-500 dark:text-slate-400"></i>OAuth 2.0</span>
                         </div>
                     </div>
                 </div>
@@ -744,7 +744,7 @@
                                 <i class="fas fa-medal text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-900 dark:text-white">Silver Award, Best Survival</h4>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Silver Award</h4>
                                 <p class="text-sm text-slate-500 dark:text-slate-400">Adventure Dhaka Limited</p>
                                 <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Jul 2026</p>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">For adaptability and grit through every company change. One of the first engineers hired, and still on the team.</p>
@@ -813,7 +813,7 @@
 
     <footer id="contact" class="bg-slate-900 dark:bg-black text-white py-16 border-t border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
-            <h2 class="text-3xl font-bold mb-3">Let's Build Scalable Solutions<img src="images/emoji/handshake.gif" alt="" aria-hidden="true" class="inline h-9 w-9 ml-2 -mt-1 align-middle"></h2>
+            <h2 class="text-3xl font-bold mb-3">Hiring for a backend or cloud role?<img src="images/emoji/handshake.gif" alt="" aria-hidden="true" class="inline h-9 w-9 ml-2 -mt-1 align-middle"></h2>
             <p class="text-slate-400 mb-8">EU Blue Card eligible · Open to remote work or relocation (Germany preferred).<br>The fastest way to reach me is email.</p>
             <a href="mailto:hello@itsasif.me" class="inline-flex items-center gap-3 px-6 py-3 mb-8 rounded-lg bg-primary hover:bg-blue-700 text-white font-semibold text-lg transition">
                 <i class="fas fa-envelope"></i> hello@itsasif.me
