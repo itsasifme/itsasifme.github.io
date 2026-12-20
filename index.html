@@ -212,6 +212,24 @@
             border-top-color: rgb(244 63 94 / var(--tw-border-opacity, 1)) !important;
         }
 
+        /* Content cards: no blur and an almost solid background. Blurring the moving network
+           animation under text made Chrome and Edge redraw parts of it lighter (dimmed patches).
+           The nav, hero buttons and photo badges keep the glass look. */
+        #experience .glass-card,
+        #projects .glass-card,
+        #arsenal .glass-card,
+        #education .glass-card {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+        }
+        .dark #experience .glass-card,
+        .dark #projects .glass-card,
+        .dark #arsenal .glass-card,
+        .dark #education .glass-card {
+            background: rgba(15, 23, 42, 0.85) !important;
+        }
+
         /* The dark card style resets every border, so give the top bars back in dark mode too. */
         .dark #projects .glass-card.border-t-blue-500 { border-top: 4px solid rgb(59 130 246) !important; }
         .dark #projects .glass-card.border-t-orange-500 { border-top: 4px solid rgb(249 115 22) !important; }
