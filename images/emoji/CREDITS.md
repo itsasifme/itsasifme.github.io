@@ -13,3 +13,4 @@ I resized them to 64 × 64 GIFs for the site headings.
 | grad.gif | 🎓 Graduation cap |
 | trophy.gif | 🏆 Trophy |
 | handshake.gif | 🤝 Handshake |
+| globe.gif | 🌏 Globe showing Asia-Australia |
