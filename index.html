@@ -212,6 +212,14 @@
             border-top-color: rgb(244 63 94 / var(--tw-border-opacity, 1)) !important;
         }
 
+        /* The dark card style resets every border, so give the top bars back in dark mode too. */
+        .dark #projects .glass-card.border-t-blue-500 { border-top: 4px solid rgb(59 130 246) !important; }
+        .dark #projects .glass-card.border-t-orange-500 { border-top: 4px solid rgb(249 115 22) !important; }
+        .dark #projects .glass-card.border-t-green-500 { border-top: 4px solid rgb(34 197 94) !important; }
+        .dark #projects .glass-card.border-t-teal-500 { border-top: 4px solid rgb(20 184 166) !important; }
+        .dark #projects .glass-card.border-t-purple-500 { border-top: 4px solid rgb(168 85 247) !important; }
+        .dark #projects .glass-card.border-t-rose-500 { border-top: 4px solid rgb(244 63 94) !important; }
+
         /* Black brand icons would vanish on the dark background */
         .dark .devicon-github-original.colored,
         .dark .devicon-slack-plain.colored,
