@@ -16,3 +16,5 @@ I resized them to 64 × 64 animated WebP or GIF files (whichever is smaller) for
 | globe.webp | 🌏 Globe showing Asia-Australia |
 | target.webp | 🎯 Direct hit |
 | star.webp | 🌟 Glowing star |
+| eyes.webp | 👀 Eyes |
+| chart.webp | 📈 Chart increasing |
