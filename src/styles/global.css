@@ -1,0 +1,193 @@
+/* Site styles. They load before Tailwind, the same order the old page used. */
+
+        /* Cards that slide in from the side start off screen. Clip them on
+           both html and body, or phones widen the page to fit them. */
+        html, body { overflow-x: clip; }
+
+        /* Canvas Background */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2; 
+            pointer-events: none;
+        }
+            /* Make the overall page background a subtle grey so glass panels read better */
+            body { background-color: #f3f4f6 !important; }
+            /* Keep dark mode unchanged when html has .dark */
+            html.dark body { background-color: #0f172a !important; }
+
+            /* Let section backgrounds be transparent so the page grey shows through */
+            #about, #arsenal, #experience, #projects, #education, #recognition { background-color: transparent !important; }
+
+        /* Subtle page background gradient that provides content for backdrop-filter to blur */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1; 
+            pointer-events: none;
+            background: radial-gradient(1400px 900px at 0% 0%, rgba(99,102,241,0.08), transparent 70%), radial-gradient(1400px 900px at 100% 100%, rgba(14,165,233,0.08), transparent 70%);
+        }
+
+        /* Animations */
+        .skill-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .icon-hover { transition: all 0.3s ease; display: inline-block; transform-origin: center; }
+        .group:hover > .icon-hover { transform: scale(1.2) rotate(5deg); }
+        .float-slow { animation: float 6s ease-in-out infinite; }
+        .float-delayed { animation: float 6s ease-in-out infinite 3s; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+            
+        /* 
+         * --------------------------------------------------------------------------
+         * MAC OS DOCK STYLE OVERRIDES 
+         * --------------------------------------------------------------------------
+         */
+        
+        /* Universal Glass Card Styling */
+        .glass-card,
+        #arsenal .glass-card,
+        #experience .glass-card,
+        #projects .glass-card,
+        #education .glass-card,
+        #recognition .glass-card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            
+            /* High transparency (Mac Dock Style) */
+            background: rgba(255, 255, 255, 0.40) !important; 
+            
+            /* Strong Blur + Saturation for vibrance */
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            
+            /* Subtle, crisp border */
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            
+            /* Soft shadow */
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1) !important;
+            
+            border-radius: 16px !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s !important;
+
+            /* Give each card its own layer from the start. Without it, Chrome and Edge
+               can drop the content of the cards next to a hovered one, because the
+               hover scale forces the blurred layers to be rebuilt. */
+            will-change: transform;
+        }
+
+        /* Dark Mode Variant */
+        .dark .glass-card,
+        .dark #arsenal .glass-card,
+        .dark #experience .glass-card,
+        .dark #projects .glass-card,
+        .dark #education .glass-card,
+        .dark #recognition .glass-card {
+            background: rgba(0, 0, 0, 0.2) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* Hover Effect (Magnification feel) */
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.25) !important; /* Slightly brighter on hover */
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* The floating photo badges keep their float on hover, so their text doesn't jump. */
+        .glass-card:not(.float-slow):not(.float-delayed):hover {
+            transform: translateY(-8px) scale(1.02) !important;
+        }
+
+        .dark .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Remove old pseudo-elements to ensure transparency */
+        .glass-card::before, .glass-card::after { display: none !important; }
+
+        /* Ensure text contrast inside transparent cards */
+        .skill-card * { background: transparent !important; }
+        .skill-card span, .group .px-2 { background: transparent !important; }
+
+        /* Specific styling for badges to match */
+        .glass-card .badge { background: rgba(255,255,255,0.2) !important; }
+
+        /* Border style for badges inside glass cards */
+        .border-t-green-500,
+        .border-t-green-500:hover{ 
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(34 197 94 / var(--tw-border-opacity, 1)) !important;
+         }
+        .border-t-blue-500,
+        .border-t-blue-500:hover { 
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(59 130 246 / var(--tw-border-opacity, 1)) !important;
+         }
+        .border-t-orange-500,
+        .border-t-orange-500:hover {
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(249 115 22 / var(--tw-border-opacity, 1)) !important;
+        }
+        .border-t-purple-500,
+        .border-t-purple-500:hover {     
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(168 85 247 / var(--tw-border-opacity, 1)) !important;
+        }
+        .border-t-teal-500,
+        .border-t-teal-500:hover {
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(20 184 166 / var(--tw-border-opacity, 1)) !important;
+        }
+        .border-t-rose-500,
+        .border-t-rose-500:hover {
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(244 63 94 / var(--tw-border-opacity, 1)) !important;
+        }
+
+        /* Content cards: no blur and an almost solid background. Blurring the moving network
+           animation under text made Chrome and Edge redraw parts of it lighter (dimmed patches).
+           The nav, hero buttons and photo badges keep the glass look. */
+        #experience .glass-card,
+        #projects .glass-card,
+        #arsenal .glass-card,
+        #education .glass-card {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+        }
+        .dark #experience .glass-card,
+        .dark #projects .glass-card,
+        .dark #arsenal .glass-card,
+        .dark #education .glass-card {
+            background: rgba(15, 23, 42, 0.85) !important;
+        }
+
+        /* The dark card style resets every border, so give the top bars back in dark mode too. */
+        .dark #projects .glass-card.border-t-blue-500 { border-top: 4px solid rgb(59 130 246) !important; }
+        .dark #projects .glass-card.border-t-orange-500 { border-top: 4px solid rgb(249 115 22) !important; }
+        .dark #projects .glass-card.border-t-green-500 { border-top: 4px solid rgb(34 197 94) !important; }
+        .dark #projects .glass-card.border-t-teal-500 { border-top: 4px solid rgb(20 184 166) !important; }
+        .dark #projects .glass-card.border-t-purple-500 { border-top: 4px solid rgb(168 85 247) !important; }
+        .dark #projects .glass-card.border-t-rose-500 { border-top: 4px solid rgb(244 63 94) !important; }
+
+        /* Black brand icons would vanish on the dark background */
+        .dark .devicon-github-original.colored,
+        .dark .devicon-slack-plain.colored,
+        .dark .devicon-apachekafka-original.colored,
+        .dark .devicon-linux-plain.colored { color: #ffffff !important; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
