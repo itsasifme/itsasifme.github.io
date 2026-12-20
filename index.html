@@ -197,7 +197,19 @@
         .border-t-purple-500:hover {     
             --tw-border-opacity: 1;
             border-top: 4px solid !important;
-            border-top-color: rgb(168 85 247 / var(--tw-border-opacity, 1)) !important; 
+            border-top-color: rgb(168 85 247 / var(--tw-border-opacity, 1)) !important;
+        }
+        .border-t-teal-500,
+        .border-t-teal-500:hover {
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(20 184 166 / var(--tw-border-opacity, 1)) !important;
+        }
+        .border-t-rose-500,
+        .border-t-rose-500:hover {
+            --tw-border-opacity: 1;
+            border-top: 4px solid !important;
+            border-top-color: rgb(244 63 94 / var(--tw-border-opacity, 1)) !important;
         }
 
         /* Black brand icons would vanish on the dark background */
@@ -418,6 +430,8 @@
                         </div>
                         <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-2 text-sm mt-4 leading-relaxed">
                             <li><strong class="text-slate-800 dark:text-slate-200">Products:</strong> Developed ERP systems and Amazon lead analyzers.</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">Payments:</strong> Payment gateway with bKash, Nagad, SureCash and 5 banks, including merchant API, fees and withdrawals. Used on the Bangladesh Navy website.</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">Public services:</strong> Appointment booking with time slots, SMS and PDF reports, and a multi-language complaint system, with Laravel and React.</li>
                             <li><strong class="text-slate-800 dark:text-slate-200">Testing:</strong> Achieved 90% code coverage by introducing automated testing.</li>
                         </ul>
                     </div>
@@ -435,7 +449,7 @@
                             <li><strong class="text-slate-800 dark:text-slate-200">Airline ticketing:</strong> Ticketing systems for US-Bangla Airlines and Regent Airways, with 1,000+ transactions per hour.</li>
                             <li><strong class="text-slate-800 dark:text-slate-200">Mobile APIs:</strong> Designed RESTful APIs for mobile apps (50k+ users).</li>
                             <li><strong class="text-slate-800 dark:text-slate-200">Events:</strong> Event ticketing platform with seat booking, QR code tickets, promo codes and Stripe payments, built with Laravel and Vue.js.</li>
-                            <li><strong class="text-slate-800 dark:text-slate-200">Education:</strong> Mobile API for parents to follow their children's schools, circulars and news, secured with Laravel Passport.</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">Admission:</strong> School admission platform where parents find schools, read circulars and apply online, with a mobile API secured by Laravel Passport.</li>
                         </ul>
                     </div>
                 </div>
@@ -450,7 +464,7 @@
             <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center" data-aos="fade-up"><img src="images/emoji/target.webp" alt="" aria-hidden="true" class="inline h-8 w-8 mr-2 -mt-1 align-middle">Work Projects</h3>
             <p class="text-slate-500 dark:text-slate-400 mb-12 text-center" data-aos="fade-up">Production systems I have built at work.</p>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="group glass-card sim-frost rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full border-t-4 border-t-blue-500" data-aos="fade-up" data-aos-delay="0">
                     <div class="p-8 flex-1 flex flex-col">
                         <div class="flex justify-between items-start mb-4">
@@ -506,6 +520,24 @@
                     </div>
                 </div>
 
+                <div class="group glass-card sim-frost rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full border-t-4 border-t-teal-500" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white">Paysenz</h4>
+                            <span class="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/30 px-2 py-1 rounded">Payments</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-1">
+                            Payment gateway connecting merchants to bKash, Nagad, SureCash and 5 banks, with a merchant API, fee rates and withdrawals. Used on the Bangladesh Navy website.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="devicon-laravel-original colored text-sm"></i>Laravel</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-key text-sm text-slate-500 dark:text-slate-400"></i>Passport</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-wallet text-sm text-pink-500"></i>Mobile Wallets</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-building-columns text-sm text-teal-500"></i>Bank APIs</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="group glass-card sim-frost rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full border-t-4 border-t-purple-500" data-aos="fade-up" data-aos-delay="200">
                     <div class="p-8 flex-1 flex flex-col">
                         <div class="flex justify-between items-start mb-4">
@@ -520,6 +552,24 @@
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="devicon-firebase-plain colored text-sm"></i>Firebase</span>
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-key text-sm text-slate-500 dark:text-slate-400"></i>OAuth 2.0</span>
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-credit-card text-sm text-emerald-500"></i>SSLCommerz</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group glass-card sim-frost rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full border-t-4 border-t-rose-500" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white">Event Ticketing</h4>
+                            <span class="text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50/50 dark:bg-rose-900/30 px-2 py-1 rounded">Full Stack</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-1">
+                            Event platform with ticket booking, seat assignment, QR code tickets, promo codes, referrals and Stripe payments.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="devicon-laravel-original colored text-sm"></i>Laravel</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="devicon-vuejs-plain colored text-sm"></i>Vue.js</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fas fa-qrcode text-sm text-slate-700 dark:text-slate-300"></i>QR Codes</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class="fab fa-stripe-s text-sm text-[#635BFF]"></i>Stripe</span>
                         </div>
                     </div>
                 </div>
