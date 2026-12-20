@@ -15,3 +15,4 @@ I resized them to 64 × 64 animated WebP or GIF files (whichever is smaller) for
 | handshake.gif | 🤝 Handshake |
 | globe.webp | 🌏 Globe showing Asia-Australia |
 | chart.webp | 📈 Chart increasing |
+| books.webp | 📚 Books |
