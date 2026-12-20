@@ -149,10 +149,14 @@
 
         /* Hover Effect (Magnification feel) */
         .glass-card:hover {
-            transform: translateY(-8px) scale(1.02) !important;
             background: rgba(255, 255, 255, 0.25) !important; /* Slightly brighter on hover */
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1) !important;
             border: 1px solid rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* The floating photo badges keep their float on hover, so their text doesn't jump. */
+        .glass-card:not(.float-slow):not(.float-delayed):hover {
+            transform: translateY(-8px) scale(1.02) !important;
         }
 
         .dark .glass-card:hover {
