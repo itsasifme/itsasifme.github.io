@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Scrum">
+  <title>Scrum</title>
+  <path d="M15.01 26.41 A17 17 0 0 1 26.75 10.83" stroke="#60a5fa" stroke-width="11" fill="none"/>
+  <path d="M29.07 18.49 L23.86 3.36 L31.70 10.00 Z" fill="#60a5fa"/>
+  <path d="M32.59 10.01 A17 17 0 0 1 48.17 21.75" stroke="#34d399" stroke-width="11" fill="none"/>
+  <path d="M40.51 24.07 L55.64 18.86 L49.00 26.70 Z" fill="#34d399"/>
+  <path d="M48.99 27.59 A17 17 0 0 1 37.25 43.17" stroke="#f472b6" stroke-width="11" fill="none"/>
+  <path d="M34.93 35.51 L40.14 50.64 L32.30 44.00 Z" fill="#f472b6"/>
+  <path d="M31.41 43.99 A17 17 0 0 1 15.83 32.25" stroke="#7dd3fc" stroke-width="11" fill="none"/>
+  <path d="M23.49 29.93 L8.36 35.14 L15.00 27.30 Z" fill="#7dd3fc"/>
+  <circle cx="32" cy="27" r="11" fill="#ffffff"/>
+  <g fill="#475569"><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(0 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(45 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(90 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(135 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(180 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(225 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(270 32 27)"/><rect x="30" y="17" width="4" height="5" rx="1" transform="rotate(315 32 27)"/><circle cx="32" cy="27" r="7"/></g>
+  <circle cx="32" cy="27" r="3" fill="#ffffff"/>
+  <path d="M30 46 H55 L61 51.5 L55 57 H30 Z" fill="#7dd3fc"/>
+  <path d="M3 46 H31 L36 51.5 L31 57 H3 Z" fill="#facc15"/>
+</svg>
