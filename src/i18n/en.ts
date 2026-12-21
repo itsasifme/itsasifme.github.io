@@ -9,6 +9,7 @@ const en = {
         ogImageAlt: 'Md Asif Rahman, Lead Backend and Cloud Engineer',
         jobTitle: 'Lead Backend & Cloud Engineer',
         locale: 'en_US',
+        ogImage: '/images/og.png?v=2',
     },
 
     nav: {
@@ -198,6 +199,13 @@ const en = {
             bengali: { name: 'Bengali', level: 'Native' },
             german: { name: 'German', level: 'Learning' },
         },
+    },
+
+    notFound: {
+        title: 'Page not found | Md Asif Rahman',
+        heading: "This page doesn't exist",
+        text: 'The link may be old or mistyped. Everything about me is on the home page.',
+        back: 'Back to itsasif.me',
     },
 
     footer: {
