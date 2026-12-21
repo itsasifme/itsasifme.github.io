@@ -1,9 +1,9 @@
 ---
 // A small pill with a tech icon, used on project cards.
-import { tagIcons } from '../data/tags';
+import { tagIcons, type TagName } from '../data/tags';
 import { term, type Lang, useContent } from '../i18n';
 
-interface Props { name: string; lang: Lang }
+interface Props { name: TagName; lang: Lang }
 const { name, lang } = Astro.props;
 const t = useContent(lang);
 ---

@@ -1,5 +1,5 @@
 // Icons for the small tech tags on project cards.
-export const tagIcons: Record<string, string> = {
+export const tagIcons = {
     'Laravel': 'devicon-laravel-original colored text-sm',
     'Go': 'devicon-go-plain colored text-base',
     'AWS': 'fab fa-aws text-sm text-[#FF9900]',
@@ -24,4 +24,7 @@ export const tagIcons: Record<string, string> = {
     'PHP': 'devicon-php-plain colored text-base',
     'Design Patterns': 'fas fa-shapes text-sm text-teal-500',
     'SOLID': 'fas fa-layer-group text-sm text-purple-500',
-};
+} as const satisfies Record<string, string>;
+
+/** A tag that has an icon. Using any other name is a type error. */
+export type TagName = keyof typeof tagIcons;

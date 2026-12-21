@@ -20,7 +20,7 @@ const titleClass = 'font-bold text-xl text-center text-slate-900 dark:text-white
             {skillGroups.map((g, i) => (
                 <div data-aos="fade-up" data-aos-delay={(i % 3) * 100} class="h-full">
                     <div class={`${cardClass} h-full`}>
-                        <h3 class={titleClass}>{s.groups[g.id as keyof typeof s.groups]}</h3>
+                        <h3 class={titleClass}>{s.groups[g.id]}</h3>
                         <div class="grid grid-cols-3 gap-6">
                             {g.items.map((item) => <SkillIcon skill={item} label={term(t, item.label)} />)}
                         </div>
