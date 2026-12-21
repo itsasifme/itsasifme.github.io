@@ -1,6 +1,6 @@
-name: Links
+name: Link Check
 
-# Checks every link on the built site. Kept apart from Deploy so a slow
+# Checks every link on the built site. Kept apart from Build and Deploy, so a slow
 # or down outside site never blocks a release.
 on:
   push:
