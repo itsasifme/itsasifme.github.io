@@ -29,7 +29,7 @@ for (const p of pages) {
             expect(errors).toEqual([]);
         });
 
-        test('has the right language and SEO tags', async ({ page }) => {
+        test('has the right language and SEO tags', async ({ page, request }) => {
             await open(page, p.path);
             await expect(page.locator('html')).toHaveAttribute('lang', p.lang);
             await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://itsasif.me${p.path}`);
@@ -37,6 +37,9 @@ for (const p of pages) {
             await expect(page.locator('link[hreflang="de"]')).toHaveAttribute('href', 'https://itsasif.me/de/');
             await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://itsasif.me/');
             await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{50,}/);
+            const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+            expect(og).toContain(p.lang === 'de' ? 'og-de.png' : 'og.png');
+            expect((await request.get(new URL(og!).pathname)).status()).toBe(200);
         });
 
         test('every menu link points to a section', async ({ page }) => {
@@ -125,5 +128,21 @@ test('mobile menu opens', async ({ page }) => {
 test('unknown pages show the 404 page', async ({ page }) => {
     const res = await open(page, '/no-such-page');
     expect(res?.status()).toBe(404);
-    await expect(page.locator('h1')).toHaveText("This page doesn't exist");
+    await expect(page.locator('h1:visible')).toHaveText("This page doesn't exist");
+    await expect(page.locator('main:visible a')).toHaveAttribute('href', '/');
+});
+
+test('unknown German pages show the German 404 page', async ({ page }) => {
+    await open(page, '/de/no-such-page');
+    await expect(page.locator('h1:visible')).toHaveText('Diese Seite gibt es nicht');
+    await expect(page.locator('main:visible a')).toHaveAttribute('href', '/de/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+});
+
+test('German readers get the German 404 page', async ({ browser }) => {
+    const ctx = await browser.newContext({ locale: 'de-DE' });
+    const page = await ctx.newPage();
+    await open(page, '/no-such-page');
+    await expect(page.locator('h1:visible')).toHaveText('Diese Seite gibt es nicht');
+    await ctx.close();
 });
