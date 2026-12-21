@@ -5,6 +5,7 @@
 Portfolio website built with Astro, Tailwind CSS and Alpine.js, with my experience, skills and projects.
 
 [![Deploy](https://github.com/itsasifme/itsasifme.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/itsasifme/itsasifme.github.io/actions/workflows/deploy.yml)
+[![Links](https://github.com/itsasifme/itsasifme.github.io/actions/workflows/links.yml/badge.svg)](https://github.com/itsasifme/itsasifme.github.io/actions/workflows/links.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white)
@@ -33,6 +34,17 @@ npm run build     # builds the site into dist/
 npm run preview   # serves dist/
 ```
 
+## Tests
+
+```bash
+npx playwright install chromium   # once
+npm test                          # builds the site, then runs the tests
+```
+
+The [Playwright](https://playwright.dev) tests in `tests/` open both languages on desktop and mobile. They check that the pages load with no errors, that the SEO and hreflang tags are right, that images exist, and that the language button, the language banner, dark mode, the mobile menu and the 404 page work.
+
+The Links workflow checks every link on the site with [lychee](https://lychee.cli.rs), on each push and every Monday. Sites that block bots are listed in `lychee.toml` with the reason.
+
 ## Deploy
 
-The Deploy workflow builds the site on every push and pull request, and publishes it to GitHub Pages from `main`.
+The Deploy workflow type checks, builds and tests the site on every push and pull request, and publishes it to GitHub Pages from `main`.
