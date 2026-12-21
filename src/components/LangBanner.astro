@@ -1,0 +1,35 @@
+---
+// A small note at the bottom of the page, shown when the browser prefers
+// another language we have, e.g. "Auf Deutsch lesen" on the English page.
+// It never redirects. Once someone picks a language, it stays hidden.
+import { homePath, languages, type Lang, useContent } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
+---
+{others.map((l) => {
+    const b = useContent(l).banner;
+    return (
+        <div data-banner={l} lang={l} role="region" aria-label={b.text} class="lang-banner hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-2xl text-sm">
+            <i class="fas fa-language text-primary text-lg"></i>
+            <span class="flex-1 text-slate-600 dark:text-slate-300">{b.text}</span>
+            <a href={homePath[l]} hreflang={l} data-lang={l} class="px-3 py-1.5 rounded-lg bg-primary hover:bg-blue-700 text-white font-semibold whitespace-nowrap transition">{b.cta}</a>
+            <button type="button" data-banner-close aria-label={b.close} class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white transition"><i class="fas fa-xmark"></i></button>
+        </div>
+    );
+})}
+<script is:inline define:vars={{ pageLang: lang }}>
+    (() => {
+        if (localStorage.lang) return;
+        const wanted = (navigator.languages?.[0] || navigator.language || '').slice(0, 2).toLowerCase();
+        const banner = document.querySelector(`[data-banner="${wanted}"]`);
+        if (!banner) return;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        banner.querySelector('[data-banner-close]').addEventListener('click', () => {
+            localStorage.lang = pageLang;
+            banner.remove();
+        });
+    })();
+</script>

@@ -20,6 +20,11 @@
         });
     }, 1200);
 
+    // Remember the language someone picks, so the language banner stays away
+    document.querySelectorAll('[data-lang]').forEach((a) => {
+        a.addEventListener('click', () => { localStorage.lang = a.dataset.lang; });
+    });
+
     // Dark Mode Logic
     const toggleBtn = document.getElementById('theme-toggle');
     const sunIcon = document.getElementById('theme-toggle-light-icon');

@@ -1,8 +1,10 @@
 ---
+import LangSwitch from './LangSwitch.astro';
 import { type Lang, useContent } from '../i18n';
 
 interface Props { lang: Lang }
-const t = useContent(Astro.props.lang);
+const { lang } = Astro.props;
+const t = useContent(lang);
 const links = [
     { href: '#about', text: t.nav.about },
     { href: '#experience', text: t.nav.experience },
@@ -25,6 +27,8 @@ const links = [
                     <a href={l.href} class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition">{l.text}</a>
                 ))}
 
+                <LangSwitch lang={lang} />
+
                 <button id="theme-toggle" type="button" aria-label={t.nav.toggleTheme} class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition focus:outline-none">
                     <i id="theme-toggle-light-icon" class="fas fa-sun text-yellow-400 hidden text-lg"></i>
                     <i id="theme-toggle-dark-icon" class="fas fa-moon text-slate-500 hidden text-lg"></i>
@@ -33,6 +37,7 @@ const links = [
                 <a href="#contact" class="px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-primary text-white font-medium hover:bg-primary dark:hover:bg-blue-700 transition shadow-lg shadow-blue-500/20 transform hover:-translate-y-0.5">{t.nav.contact}</a>
             </div>
             <div class="lg:hidden flex items-center gap-4">
+                <LangSwitch lang={lang} />
                 <button id="theme-toggle-mobile" type="button" aria-label={t.nav.toggleTheme} class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <i id="theme-toggle-light-icon-mobile" class="fas fa-sun text-yellow-400 hidden"></i>
                     <i id="theme-toggle-dark-icon-mobile" class="fas fa-moon text-slate-500 hidden"></i>
