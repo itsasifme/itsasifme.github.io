@@ -29,6 +29,13 @@ for (const p of pages) {
             expect(errors).toEqual([]);
         });
 
+        test('loads nothing from other servers', async ({ page, baseURL }) => {
+            const outside: string[] = [];
+            page.on('request', (r) => { if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:')) outside.push(r.url()); });
+            await page.goto(p.path, { waitUntil: 'networkidle' });
+            expect(outside).toEqual([]);
+        });
+
         test('has the right language and SEO tags', async ({ page, request }) => {
             await open(page, p.path);
             await expect(page.locator('html')).toHaveAttribute('lang', p.lang);
@@ -84,6 +91,22 @@ test.describe('language banner', () => {
         await ctx.close();
     });
 
+    test('the banner never covers the footer', async ({ browser }) => {
+        const ctx = await browser.newContext({ locale: 'de-DE', viewport: { width: 390, height: 800 } });
+        const page = await ctx.newPage();
+        await page.goto('/', { waitUntil: 'networkidle' });
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        const covered = await page.evaluate(() => {
+            const b = document.querySelector('[data-banner="de"]')!.getBoundingClientRect();
+            return [...document.querySelectorAll('footer a, footer p')].some((e) => {
+                const r = e.getBoundingClientRect();
+                return r.bottom > b.top && r.top < b.bottom;
+            });
+        });
+        expect(covered).toBe(false);
+        await ctx.close();
+    });
+
     test('closing the banner keeps it away', async ({ browser }) => {
         const ctx = await browser.newContext({ locale: 'de-DE' });
         const page = await ctx.newPage();
@@ -116,13 +139,41 @@ test('dark mode toggle works and is remembered', async ({ page }) => {
     await expect(html).toHaveClass(/dark/);
 });
 
-test('mobile menu opens', async ({ page }) => {
-    test.skip(!isMobile(page), 'mobile only');
+test('dark mode is set before the page paints', async ({ page }) => {
+    // Records whether the page is dark at the moment <body> first appears
+    await page.addInitScript(() => {
+        localStorage.setItem('theme', 'dark');
+        new MutationObserver((_, obs) => {
+            if (document.body) {
+                (window as unknown as { darkAtBody: boolean }).darkAtBody = document.documentElement.classList.contains('dark');
+                obs.disconnect();
+            }
+        }).observe(document, { childList: true, subtree: true });
+    });
     await open(page, '/');
-    const menuLink = page.locator('nav a[href="#experience"].block');
+    expect(await page.evaluate(() => (window as unknown as { darkAtBody: boolean }).darkAtBody)).toBe(true);
+});
+
+test('mobile menu opens, has Contact, and closes after a tap', async ({ page }) => {
+    test.skip(!isMobile(page), 'mobile only');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const button = page.getByRole('button', { name: 'Open menu' });
+    const menuLink = page.locator('nav a[href="#projects"].block');
     await expect(menuLink).toBeHidden();
-    await page.getByRole('button', { name: 'Open menu' }).click();
+    await button.click();
     await expect(menuLink).toBeVisible();
+    await expect(page.locator('nav a[href="#contact"].block')).toBeVisible();
+    await menuLink.click();
+    await expect(menuLink).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('mobile menu stays hidden before the menu script runs', async ({ page }) => {
+    test.skip(!isMobile(page), 'mobile only');
+    // Stop the page scripts, as if they were still loading
+    await page.route(/\/_astro\/.*\.js$/, (r) => r.abort());
+    await open(page, '/');
+    await expect(page.locator('nav a[href="#experience"].block')).toBeHidden();
 });
 
 test('unknown pages show the 404 page', async ({ page }) => {

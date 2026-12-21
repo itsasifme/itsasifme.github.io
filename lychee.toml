@@ -17,6 +17,4 @@ exclude = [
     # Bangladesh Department of Shipping: the site works, but its SSL
     # certificate chain is incomplete, so non-browser clients reject it
     '^https://erp\.dos\.gov\.bd/',
-    # Font preconnect hosts, not real pages
-    '^https://fonts\.(googleapis|gstatic)\.com/?$',
 ]
