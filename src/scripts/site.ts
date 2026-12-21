@@ -32,27 +32,22 @@ document.querySelectorAll<HTMLElement>('[data-lang]').forEach((a) => {
 
 // Dark mode. The dark class itself is set in the <head>, before the first paint.
 const html = document.documentElement;
-const toggles = [
-    { button: 'theme-toggle', sun: 'theme-toggle-light-icon', moon: 'theme-toggle-dark-icon' },
-    { button: 'theme-toggle-mobile', sun: 'theme-toggle-light-icon-mobile', moon: 'theme-toggle-dark-icon-mobile' },
-];
+// The switch look follows the dark class. Here we only keep aria-checked in step.
+const themeToggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
 
-function showThemeIcons() {
+function markThemeToggles() {
     const dark = html.classList.contains('dark');
-    for (const t of toggles) {
-        document.getElementById(t.sun)?.classList.toggle('hidden', !dark);
-        document.getElementById(t.moon)?.classList.toggle('hidden', dark);
-    }
+    themeToggles.forEach((b) => b.setAttribute('aria-checked', String(dark)));
 }
 
-showThemeIcons();
-for (const t of toggles) {
-    document.getElementById(t.button)?.addEventListener('click', () => {
+markThemeToggles();
+themeToggles.forEach((b) =>
+    b.addEventListener('click', () => {
         const dark = html.classList.toggle('dark');
         localStorage.theme = dark ? 'dark' : 'light';
-        showThemeIcons();
-    });
-}
+        markThemeToggles();
+    }),
+);
 
 // Network background: dots that drift and link up when close to each other or the mouse
 const canvas = document.getElementById('network-canvas') as HTMLCanvasElement | null;

@@ -22,7 +22,7 @@ const de: Content = {
         skills: 'Skills',
         background: 'Werdegang',
         contact: 'Kontakt',
-        toggleTheme: 'Dunkelmodus umschalten',
+        darkMode: 'Dunkelmodus',
         openMenu: 'Menü öffnen',
         language: 'Sprache',
     },

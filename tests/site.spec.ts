@@ -141,8 +141,11 @@ test('dark mode toggle works and is remembered', async ({ page }) => {
     await open(page, '/');
     const html = page.locator('html');
     await expect(html).not.toHaveClass(/dark/);
-    await page.locator(isMobile(page) ? '#theme-toggle-mobile' : '#theme-toggle').click();
+    const toggle = page.locator('[data-theme-toggle]:visible');
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await toggle.click();
     await expect(html).toHaveClass(/dark/);
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
     await page.reload();
     await expect(html).toHaveClass(/dark/);
 });
@@ -172,6 +175,7 @@ test('mobile menu opens, has Contact, and closes after a tap', async ({ page }) 
     await button.click();
     await expect(menuLink).toBeVisible();
     await expect(page.locator('nav a[href="#contact"].block')).toBeVisible();
+    await expect(page.locator('nav [x-show] a[data-lang="de"]')).toHaveText('Deutsch');
     await menuLink.click();
     await expect(menuLink).toBeHidden();
     await expect(button).toHaveAttribute('aria-expanded', 'false');

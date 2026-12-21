@@ -21,7 +21,7 @@ const en = {
         skills: 'Skills',
         background: 'Background',
         contact: 'Contact Me',
-        toggleTheme: 'Toggle dark mode',
+        darkMode: 'Dark mode',
         openMenu: 'Open menu',
         language: 'Language',
     },

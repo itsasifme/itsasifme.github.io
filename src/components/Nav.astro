@@ -1,6 +1,7 @@
 ---
 import LangSwitch from './LangSwitch.astro';
-import { homePath, type Lang, useContent } from '../i18n';
+import ThemeToggle from './ThemeToggle.astro';
+import { homePath, languages, type Lang, useContent } from '../i18n';
 
 interface Props {
     lang: Lang;
@@ -16,6 +17,8 @@ const links = [
 ];
 // The mobile menu has no Contact button in the bar, so it gets a link instead
 const mobileLinks = [...links, { href: '#contact', text: t.nav.contact }];
+// The other languages, named in their own language, e.g. "Deutsch" on the English page
+const otherLangs = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 ---
 
 <nav
@@ -46,15 +49,7 @@ const mobileLinks = [...links, { href: '#contact', text: t.nav.contact }];
 
                 <LangSwitch lang={lang} />
 
-                <button
-                    id="theme-toggle"
-                    type="button"
-                    aria-label={t.nav.toggleTheme}
-                    class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition focus:outline-none"
-                >
-                    <i id="theme-toggle-light-icon" class="fas fa-sun text-yellow-400 hidden text-lg"></i>
-                    <i id="theme-toggle-dark-icon" class="fas fa-moon text-slate-500 hidden text-lg"></i>
-                </button>
+                <ThemeToggle lang={lang} />
 
                 <a
                     href="#contact"
@@ -65,15 +60,7 @@ const mobileLinks = [...links, { href: '#contact', text: t.nav.contact }];
             </div>
             <div class="lg:hidden flex items-center gap-4">
                 <LangSwitch lang={lang} />
-                <button
-                    id="theme-toggle-mobile"
-                    type="button"
-                    aria-label={t.nav.toggleTheme}
-                    class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                >
-                    <i id="theme-toggle-light-icon-mobile" class="fas fa-sun text-yellow-400 hidden"></i>
-                    <i id="theme-toggle-dark-icon-mobile" class="fas fa-moon text-slate-500 hidden"></i>
-                </button>
+                <ThemeToggle lang={lang} />
                 <button
                     x-on:click="open = !open"
                     type="button"
@@ -95,6 +82,18 @@ const mobileLinks = [...links, { href: '#contact', text: t.nav.contact }];
             {mobileLinks.map((l) => (
                 <a href={l.href} x-on:click="open = false" class="block font-medium text-slate-700 dark:text-slate-300">
                     {l.text}
+                </a>
+            ))}
+            {otherLangs.map((l) => (
+                <a
+                    href={homePath[l]}
+                    hreflang={l}
+                    lang={l}
+                    data-lang={l}
+                    class="flex items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-700 font-medium text-slate-700 dark:text-slate-300"
+                >
+                    <i class="fas fa-globe text-primary" aria-hidden="true"></i>
+                    {languages[l]}
                 </a>
             ))}
         </div>
