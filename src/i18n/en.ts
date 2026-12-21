@@ -8,6 +8,7 @@ const en = {
         ogDescription: 'Lead Backend & Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users. EU Blue Card eligible · Open to the right role, remote or relocation.',
         ogImageAlt: 'Md Asif Rahman, Lead Backend and Cloud Engineer',
         jobTitle: 'Lead Backend & Cloud Engineer',
+        locale: 'en_US',
     },
 
     nav: {
@@ -19,6 +20,14 @@ const en = {
         contact: 'Contact Me',
         toggleTheme: 'Toggle dark mode',
         openMenu: 'Open menu',
+        language: 'Language',
+    },
+
+    // Shown on a page in another language, to people whose browser prefers this one.
+    banner: {
+        text: 'This page is also in English.',
+        cta: 'Read in English',
+        close: 'Close',
     },
 
     hero: {
