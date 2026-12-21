@@ -27,9 +27,19 @@ const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
         if (!banner) return;
         banner.classList.remove('hidden');
         banner.classList.add('flex');
+
+        // Grow the footer while the banner is open, so it never covers the contact links
+        const footer = document.querySelector('footer');
+        const basePadding = footer ? parseFloat(getComputedStyle(footer).paddingBottom) : 0;
+        const makeRoom = () => { if (footer) footer.style.paddingBottom = `${basePadding + banner.offsetHeight + 16}px`; };
+        makeRoom();
+        window.addEventListener('resize', makeRoom);
+
         banner.querySelector('[data-banner-close]').addEventListener('click', () => {
             localStorage.lang = pageLang;
             banner.remove();
+            window.removeEventListener('resize', makeRoom);
+            if (footer) footer.style.paddingBottom = '';
         });
     })();
 </script>
