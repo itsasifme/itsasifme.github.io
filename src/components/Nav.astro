@@ -12,6 +12,8 @@ const links = [
     { href: '#arsenal', text: t.nav.skills },
     { href: '#education', text: t.nav.background },
 ];
+// The mobile menu has no Contact button in the bar, so it gets a link instead
+const mobileLinks = [...links, { href: '#contact', text: t.nav.contact }];
 ---
 <nav x-data="{ open: false }" class="fixed w-full z-50 bg-white/10 dark:bg-black/20 backdrop-blur-xl border-b border-white/20 dark:border-white/5 transition-all duration-300"
      data-aos="fade-down" data-aos-duration="800">
@@ -48,10 +50,10 @@ const links = [
             </div>
         </div>
     </div>
-    <div x-show="open" class="lg:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-white/20">
+    <div x-show="open" x-cloak class="lg:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-white/20">
         <div class="px-4 py-4 space-y-3">
-            {links.map((l) => (
-                <a href={l.href} class="block font-medium text-slate-700 dark:text-slate-300">{l.text}</a>
+            {mobileLinks.map((l) => (
+                <a href={l.href} x-on:click="open = false" class="block font-medium text-slate-700 dark:text-slate-300">{l.text}</a>
             ))}
         </div>
     </div>
