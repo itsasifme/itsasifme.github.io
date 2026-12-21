@@ -13,11 +13,15 @@ export const GET: APIRoute = () => {
         `        <xhtml:link rel="alternate" hreflang="x-default" href="${abs(homePath.en)}"/>`,
     ].join('\n');
 
-    const urls = langs.map((l) => `    <url>
+    const urls = langs
+        .map(
+            (l) => `    <url>
         <loc>${abs(homePath[l])}</loc>
         <lastmod>${today}</lastmod>
 ${alternates}
-    </url>`).join('\n');
+    </url>`,
+        )
+        .join('\n');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

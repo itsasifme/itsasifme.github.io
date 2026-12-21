@@ -3,8 +3,15 @@
 import { tagIcons, type TagName } from '../data/tags';
 import { term, type Lang, useContent } from '../i18n';
 
-interface Props { name: TagName; lang: Lang }
+interface Props {
+    name: TagName;
+    lang: Lang;
+}
 const { name, lang } = Astro.props;
 const t = useContent(lang);
 ---
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full"><i class={tagIcons[name]}></i>{term(t, name)}</span>
+
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-full">
+    <i class={tagIcons[name]}></i>
+    {term(t, name)}
+</span>

@@ -8,7 +8,9 @@ const pages = [
 /** Collects console errors and failed requests while the page loads. */
 function watchErrors(page: Page): string[] {
     const errors: string[] = [];
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text());
+    });
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('requestfailed', (r) => errors.push(`failed: ${r.url()}`));
     return errors;
@@ -31,7 +33,9 @@ for (const p of pages) {
 
         test('loads nothing from other servers', async ({ page, baseURL }) => {
             const outside: string[] = [];
-            page.on('request', (r) => { if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:')) outside.push(r.url()); });
+            page.on('request', (r) => {
+                if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:')) outside.push(r.url());
+            });
             await page.goto(p.path, { waitUntil: 'networkidle' });
             expect(outside).toEqual([]);
         });
@@ -51,7 +55,9 @@ for (const p of pages) {
 
         test('every menu link points to a section', async ({ page }) => {
             await open(page, p.path);
-            const hrefs = await page.locator('nav a[href^="#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+            const hrefs = await page
+                .locator('nav a[href^="#"]')
+                .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
             for (const href of hrefs.filter((h) => h && h.length > 1)) {
                 await expect(page.locator(href!)).toHaveCount(1);
             }
@@ -59,7 +65,9 @@ for (const p of pages) {
 
         test('all local images exist', async ({ page, request }) => {
             await open(page, p.path);
-            const srcs = await page.locator('img[src^="/"]').evaluateAll((imgs) => [...new Set(imgs.map((i) => i.getAttribute('src')))]);
+            const srcs = await page
+                .locator('img[src^="/"]')
+                .evaluateAll((imgs) => [...new Set(imgs.map((i) => i.getAttribute('src')))]);
             expect(srcs.length).toBeGreaterThan(10);
             for (const src of srcs) {
                 expect((await request.get(src!)).status(), src!).toBe(200);
@@ -145,7 +153,8 @@ test('dark mode is set before the page paints', async ({ page }) => {
         localStorage.setItem('theme', 'dark');
         new MutationObserver((_, obs) => {
             if (document.body) {
-                (window as unknown as { darkAtBody: boolean }).darkAtBody = document.documentElement.classList.contains('dark');
+                (window as unknown as { darkAtBody: boolean }).darkAtBody =
+                    document.documentElement.classList.contains('dark');
                 obs.disconnect();
             }
         }).observe(document, { childList: true, subtree: true });

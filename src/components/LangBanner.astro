@@ -4,18 +4,41 @@
 // It never redirects. Once someone picks a language, it stays hidden.
 import { homePath, languages, type Lang, useContent } from '../i18n';
 
-interface Props { lang: Lang }
+interface Props {
+    lang: Lang;
+}
 const { lang } = Astro.props;
 const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 ---
+
 {others.map((l) => {
     const b = useContent(l).banner;
     return (
-        <div data-banner={l} lang={l} role="region" aria-label={b.text} class="lang-banner hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-2xl text-sm">
+        <div
+            data-banner={l}
+            lang={l}
+            role="region"
+            aria-label={b.text}
+            class="lang-banner hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-2xl text-sm"
+        >
             <i class="fas fa-language text-primary text-lg"></i>
             <span class="flex-1 text-slate-600 dark:text-slate-300">{b.text}</span>
-            <a href={homePath[l]} hreflang={l} data-lang={l} class="px-3 py-1.5 rounded-lg bg-primary hover:bg-blue-700 text-white font-semibold whitespace-nowrap transition">{b.cta}</a>
-            <button type="button" data-banner-close aria-label={b.close} class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white transition"><i class="fas fa-xmark"></i></button>
+            <a
+                href={homePath[l]}
+                hreflang={l}
+                data-lang={l}
+                class="px-3 py-1.5 rounded-lg bg-primary hover:bg-blue-700 text-white font-semibold whitespace-nowrap transition"
+            >
+                {b.cta}
+            </a>
+            <button
+                type="button"
+                data-banner-close
+                aria-label={b.close}
+                class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white transition"
+            >
+                <i class="fas fa-xmark"></i>
+            </button>
         </div>
     );
 })}
@@ -31,7 +54,9 @@ const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
         // Grow the footer while the banner is open, so it never covers the contact links
         const footer = document.querySelector('footer');
         const basePadding = footer ? parseFloat(getComputedStyle(footer).paddingBottom) : 0;
-        const makeRoom = () => { if (footer) footer.style.paddingBottom = `${basePadding + banner.offsetHeight + 16}px`; };
+        const makeRoom = () => {
+            if (footer) footer.style.paddingBottom = `${basePadding + banner.offsetHeight + 16}px`;
+        };
         makeRoom();
         window.addEventListener('resize', makeRoom);
 

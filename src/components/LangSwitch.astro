@@ -3,12 +3,24 @@
 // e.g. "DE" on the English page and "EN" on the German one.
 import { homePath, languages, type Lang } from '../i18n';
 
-interface Props { lang: Lang }
+interface Props {
+    lang: Lang;
+}
 const { lang } = Astro.props;
 const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 ---
+
 {others.map((l) => (
-    <a href={homePath[l]} hreflang={l} lang={l} data-lang={l} aria-label={languages[l]} title={languages[l]} class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-        <i class="fas fa-globe" aria-hidden="true"></i>{l.toUpperCase()}
+    <a
+        href={homePath[l]}
+        hreflang={l}
+        lang={l}
+        data-lang={l}
+        aria-label={languages[l]}
+        title={languages[l]}
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+    >
+        <i class="fas fa-globe" aria-hidden="true"></i>
+        {l.toUpperCase()}
     </a>
 ))}

@@ -5,59 +5,115 @@ import { site } from '../data/site';
 import { ossProjects, workProjects } from '../data/projects';
 import { type Lang, useContent } from '../i18n';
 
-interface Props { lang: Lang }
+interface Props {
+    lang: Lang;
+}
 const { lang } = Astro.props;
 const t = useContent(lang);
 const p = t.projects;
 ---
-<section id="projects" class="py-24 bg-transparent border-t border-slate-200/20 dark:border-slate-800/20 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <EmojiHeading emoji="rocket.gif" text={p.title} class="text-3xl font-bold text-slate-900 dark:text-white mb-16 text-center" />
 
-        <EmojiHeading as="h3" emoji="target.webp" text={p.workTitle} class="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center" />
-        <p class="text-slate-500 dark:text-slate-400 mb-12 text-center" data-aos="fade-up">{p.workIntro}</p>
+<section
+    id="projects"
+    class="py-24 bg-transparent border-t border-slate-200/20 dark:border-slate-800/20 transition-colors duration-300"
+>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <EmojiHeading
+            emoji="rocket.gif"
+            text={p.title}
+            class="text-3xl font-bold text-slate-900 dark:text-white mb-16 text-center"
+        />
+
+        <EmojiHeading
+            as="h3"
+            emoji="target.webp"
+            text={p.workTitle}
+            class="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center"
+        />
+        <p class="text-slate-500 dark:text-slate-400 mb-12 text-center" data-aos="fade-up">
+            {p.workIntro}
+        </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {workProjects.map((w) => {
                 const c = p.work[w.id];
                 const live = 'live' in w ? w.live : undefined;
                 return (
-                    <div class={`group glass-card sim-frost rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full border-t-4 ${w.bar}`} data-aos="fade-up" data-aos-delay={w.delay}>
+                    <div
+                        class={`group glass-card sim-frost rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full border-t-4 ${w.bar}`}
+                        data-aos="fade-up"
+                        data-aos-delay={w.delay}
+                    >
                         <div class="p-8 flex-1 flex flex-col">
                             <div class="flex justify-between items-start mb-4">
                                 <h4 class="text-xl font-bold text-slate-900 dark:text-white">{c.name}</h4>
                                 <span class={`text-xs font-bold ${w.badge} px-2 py-1 rounded`}>{c.role}</span>
                             </div>
-                            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-1">
-                                {c.text}
-                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-1">{c.text}</p>
                             <div class={live ? 'flex flex-wrap gap-2 mb-4' : 'flex flex-wrap gap-2'}>
-                                {w.tags.map((name) => <Tag name={name} lang={lang} />)}
+                                {w.tags.map((name) => (
+                                    <Tag name={name} lang={lang} />
+                                ))}
                             </div>
-                            {live && <a href={live} target="_blank" rel="noopener" class="text-primary font-semibold text-sm hover:underline">{p.viewLive} <i class="fas fa-arrow-right ml-1"></i></a>}
+                            {live && (
+                                <a
+                                    href={live}
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="text-primary font-semibold text-sm hover:underline"
+                                >
+                                    {p.viewLive} <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            )}
                         </div>
                     </div>
                 );
             })}
         </div>
 
-        <EmojiHeading as="h3" emoji="tools.webp" text={p.ossTitle} class="text-2xl font-bold text-slate-900 dark:text-white mt-24 mb-3 text-center" />
-        <p class="text-slate-500 dark:text-slate-400 mb-12 text-center" data-aos="fade-up">{p.ossIntro}</p>
+        <EmojiHeading
+            as="h3"
+            emoji="tools.webp"
+            text={p.ossTitle}
+            class="text-2xl font-bold text-slate-900 dark:text-white mt-24 mb-3 text-center"
+        />
+        <p class="text-slate-500 dark:text-slate-400 mb-12 text-center" data-aos="fade-up">
+            {p.ossIntro}
+        </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             {ossProjects.map((o, i) => (
-                <a href={`${site.github}/${o.id}`} target="_blank" rel="noopener" class="group glass-card sim-frost rounded-3xl p-8 border border-slate-200 dark:border-slate-700 flex flex-col" data-aos="fade-up" data-aos-delay={(i % 2) * 100}>
-                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2"><i class={`${o.icon} mr-2`}></i>{o.id}</h4>
+                <a
+                    href={`${site.github}/${o.id}`}
+                    target="_blank"
+                    rel="noopener"
+                    class="group glass-card sim-frost rounded-3xl p-8 border border-slate-200 dark:border-slate-700 flex flex-col"
+                    data-aos="fade-up"
+                    data-aos-delay={(i % 2) * 100}
+                >
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                        <i class={`${o.icon} mr-2`}></i>
+                        {o.id}
+                    </h4>
                     <p class="text-slate-600 dark:text-slate-300 text-sm mb-4 flex-1">{p.oss[o.id]}</p>
                     <div class="flex flex-wrap gap-2">
-                        {o.tags.map((name) => <Tag name={name} lang={lang} />)}
+                        {o.tags.map((name) => (
+                            <Tag name={name} lang={lang} />
+                        ))}
                     </div>
                 </a>
             ))}
         </div>
 
         <div class="text-center mt-10" data-aos="fade-up">
-            <a href={`${site.github}?tab=repositories`} target="_blank" rel="noopener" class="text-primary font-semibold text-sm hover:underline">{p.allRepos} <i class="fas fa-arrow-right ml-1"></i></a>
+            <a
+                href={`${site.github}?tab=repositories`}
+                target="_blank"
+                rel="noopener"
+                class="text-primary font-semibold text-sm hover:underline"
+            >
+                {p.allRepos} <i class="fas fa-arrow-right ml-1"></i>
+            </a>
         </div>
     </div>
 </section>

@@ -25,7 +25,9 @@ setTimeout(() => {
 
 // Remember the language someone picks, so the language banner stays away
 document.querySelectorAll<HTMLElement>('[data-lang]').forEach((a) => {
-    a.addEventListener('click', () => { localStorage.lang = a.dataset.lang; });
+    a.addEventListener('click', () => {
+        localStorage.lang = a.dataset.lang;
+    });
 });
 
 // Dark mode. The dark class itself is set in the <head>, before the first paint.

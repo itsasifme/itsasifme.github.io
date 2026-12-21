@@ -10,7 +10,12 @@ export const jobs = [
         id: 'unlocklive',
         company: 'UnlockLive IT Ltd',
         current: false,
-        logo: { src: '/images/logos/unlocklive-full.png', alt: 'UnlockLive IT Ltd.', img: 'h-6', box: 'bg-slate-900 border border-transparent dark:border-slate-600' },
+        logo: {
+            src: '/images/logos/unlocklive-full.png',
+            alt: 'UnlockLive IT Ltd.',
+            img: 'h-6',
+            box: 'bg-slate-900 border border-transparent dark:border-slate-600',
+        },
     },
     {
         id: 'stsolutions',

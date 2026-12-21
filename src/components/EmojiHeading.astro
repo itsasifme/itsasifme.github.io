@@ -11,4 +11,8 @@ const { as = 'h2', emoji, text, class: cls, aos = true } = Astro.props;
 const Tag = as;
 const size = as === 'h2' ? 'h-9 w-9' : 'h-8 w-8';
 ---
-<Tag class={cls} data-aos={aos ? 'fade-up' : undefined}><img src={`/images/emoji/${emoji}`} alt="" aria-hidden="true" class={`inline ${size} mr-2 -mt-1 align-middle`}>{text}</Tag>
+
+<Tag class={cls} data-aos={aos ? 'fade-up' : undefined}>
+    <img src={`/images/emoji/${emoji}`} alt="" aria-hidden="true" class={`inline ${size} mr-2 -mt-1 align-middle`} />
+    {text}
+</Tag>

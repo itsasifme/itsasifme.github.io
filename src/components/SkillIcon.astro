@@ -3,11 +3,20 @@
 import type { Skill } from '../data/skills';
 
 // The name is shown under the icon, so the icon itself is hidden from screen readers.
-interface Props { skill: Skill; label: string }
+interface Props {
+    skill: Skill;
+    label: string;
+}
 const { skill, label } = Astro.props;
 ---
-<div class="flex flex-col items-center gap-3 group">{
-    skill.icon ? <i class={`${skill.icon} icon-hover`}></i>
-    : skill.img ? <img src={skill.img.src} alt="" loading="lazy" decoding="async" class={`${skill.img.cls} icon-hover`}>
-    : <Fragment set:html={skill.html} />
-}<span class="text-xs font-medium text-slate-500 dark:text-slate-400 text-center min-h-8">{label}</span></div>
+
+<div class="flex flex-col items-center gap-3 group">
+    {skill.icon ? (
+        <i class={`${skill.icon} icon-hover`}></i>
+    ) : skill.img ? (
+        <img src={skill.img.src} alt="" loading="lazy" decoding="async" class={`${skill.img.cls} icon-hover`} />
+    ) : (
+        <Fragment set:html={skill.html} />
+    )}
+    <span class="text-xs font-medium text-slate-500 dark:text-slate-400 text-center min-h-8">{label}</span>
+</div>

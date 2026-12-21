@@ -1,9 +1,27 @@
 // Logos, links and icons for the Background section.
 export const certs = [
     { id: 'bsc', logo: '/images/logos/daffodil.png', alt: 'Daffodil International University' },
-    { id: 'aws', logo: '/images/logos/aws-saa.png', alt: 'AWS Certified Solutions Architect – Associate badge', verify: { site: 'Credly', href: 'https://www.credly.com/badges/71e32194-32b0-46d5-b529-55a19a27ded7/public_url' } },
-    { id: 'csm', logo: '/images/logos/scrum-alliance.svg', alt: 'Scrum Alliance', verify: { site: 'BadgeCert', href: 'https://app.badgecert.com/public/badges/biacjbdk' } },
-    { id: 'sql', logo: '/images/logos/hackerrank.svg', alt: 'HackerRank', verify: { site: 'HackerRank', href: 'https://www.hackerrank.com/certificates/058979d5bc61' } },
+    {
+        id: 'aws',
+        logo: '/images/logos/aws-saa.png',
+        alt: 'AWS Certified Solutions Architect – Associate badge',
+        verify: {
+            site: 'Credly',
+            href: 'https://www.credly.com/badges/71e32194-32b0-46d5-b529-55a19a27ded7/public_url',
+        },
+    },
+    {
+        id: 'csm',
+        logo: '/images/logos/scrum-alliance.svg',
+        alt: 'Scrum Alliance',
+        verify: { site: 'BadgeCert', href: 'https://app.badgecert.com/public/badges/biacjbdk' },
+    },
+    {
+        id: 'sql',
+        logo: '/images/logos/hackerrank.svg',
+        alt: 'HackerRank',
+        verify: { site: 'HackerRank', href: 'https://www.hackerrank.com/certificates/058979d5bc61' },
+    },
 ] as const;
 
 export const awards = [

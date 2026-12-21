@@ -23,7 +23,8 @@ export default defineConfig({
     },
     projects: [
         { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-        { name: 'mobile', use: { ...devices['Pixel 7'] } },
+        // The text check doesn't use a browser, so it only runs once, on desktop
+        { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /i18n\.spec\.ts/ },
     ],
     webServer: {
         command: `npx astro preview --port ${port}`,

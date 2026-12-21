@@ -4,8 +4,10 @@
 const en = {
     meta: {
         title: 'Md Asif Rahman | Lead Backend & Cloud Engineer',
-        description: 'Lead Backend & Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users.',
-        ogDescription: 'Lead Backend & Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users. EU Blue Card eligible · Open to the right role, remote or relocation.',
+        description:
+            'Lead Backend & Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users.',
+        ogDescription:
+            'Lead Backend & Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users. EU Blue Card eligible · Open to the right role, remote or relocation.',
         ogImageAlt: 'Md Asif Rahman, Lead Backend and Cloud Engineer',
         jobTitle: 'Lead Backend & Cloud Engineer',
         locale: 'en_US',
@@ -69,9 +71,21 @@ const en = {
     impact: {
         title: 'Recent Impact',
         items: {
-            speed: { value: '800 → 200 ms', label: 'API response time', note: 'After moving skyticket services from PHP to Go with concurrency' },
-            uptime: { value: '99.9%', label: 'uptime', note: 'On EKS with ALB, WAF, Route 53, auto scaling and rolling updates' },
-            cost: { value: '30%', label: 'lower AWS costs', note: 'By moving rarely used data to S3 Glacier and Glacier Deep Archive' },
+            speed: {
+                value: '800 → 200 ms',
+                label: 'API response time',
+                note: 'After moving skyticket services from PHP to Go with concurrency',
+            },
+            uptime: {
+                value: '99.9%',
+                label: 'uptime',
+                note: 'On EKS with ALB, WAF, Route 53, auto scaling and rolling updates',
+            },
+            cost: {
+                value: '30%',
+                label: 'lower AWS costs',
+                note: 'By moving rarely used data to S3 Glacier and Glacier Deep Archive',
+            },
         },
     },
 
@@ -87,18 +101,39 @@ const en = {
                 ],
                 // text is html
                 bullets: [
-                    { label: 'Architecture', text: 'One of the lead backend architects for skyticket.jp and skyticket.com.' },
+                    {
+                        label: 'Architecture',
+                        text: 'One of the lead backend architects for skyticket.jp and skyticket.com.',
+                    },
                     { label: 'Scale', text: 'Backend APIs for web and mobile apps serving millions of users.' },
-                    { label: 'Microservices', text: 'Moving the skyticket monolith to microservices with Laravel, Go and AWS.' },
+                    {
+                        label: 'Microservices',
+                        text: 'Moving the skyticket monolith to microservices with Laravel, Go and AWS.',
+                    },
                     { label: 'Airline booking', text: 'Flight search and booking through GDS and NDC providers.' },
                     { label: 'Hotels', text: 'Hotel services in Go, with Kafka and Elasticsearch.' },
-                    { label: 'Performance', text: 'Moved skyticket services from PHP to Go with concurrency, cutting API response time from 800 ms to 200 ms.' },
-                    { label: 'Cloud and SRE', text: 'Cloud infrastructure for the PCI DSS compliant global payment gateway, with AWS, Terraform, Kubernetes and Argo CD.' },
-                    { label: 'Reliability', text: '99.9% uptime on EKS with ALB, WAF, Route 53, auto scaling and rolling updates.' },
-                    { label: 'Cost', text: 'Cut AWS costs by 30% by moving rarely used data to S3 Glacier and Glacier Deep Archive.' },
+                    {
+                        label: 'Performance',
+                        text: 'Moved skyticket services from PHP to Go with concurrency, cutting API response time from 800 ms to 200 ms.',
+                    },
+                    {
+                        label: 'Cloud and SRE',
+                        text: 'Cloud infrastructure for the PCI DSS compliant global payment gateway, with AWS, Terraform, Kubernetes and Argo CD.',
+                    },
+                    {
+                        label: 'Reliability',
+                        text: '99.9% uptime on EKS with ALB, WAF, Route 53, auto scaling and rolling updates.',
+                    },
+                    {
+                        label: 'Cost',
+                        text: 'Cut AWS costs by 30% by moving rarely used data to S3 Glacier and Glacier Deep Archive.',
+                    },
                     { label: 'Testing', text: '100% line and branch coverage with automated tests.' },
                     { label: 'Leadership', text: 'Led teams of up to 30+ engineers, as a Certified ScrumMaster®.' },
-                    { label: 'Growth', text: "Joined as one of the company's first engineers and worked across 4 of its 6 development teams." },
+                    {
+                        label: 'Growth',
+                        text: "Joined as one of the company's first engineers and worked across 4 of its 6 development teams.",
+                    },
                 ],
             },
             unlocklive: {
@@ -106,9 +141,18 @@ const en = {
                 dates: 'Jan 2020 – Dec 2022',
                 promotions: [],
                 bullets: [
-                    { label: 'SaaS', text: 'Inventory app for Amazon sellers, with Stripe subscriptions. It parsed emails from many online stores with PHP regex to track orders, shipments, cancellations and refunds, with manual entry for every step from supplier to shipment or refund. A companion Chrome extension worked as an FBA calculator.' },
-                    { label: 'Payments', text: "Payment gateway with bKash, Nagad, Dutch-Bangla Bank, City Bank, Eastern Bank and 3 more, including merchant API, fees and withdrawals. Used by Bangladesh's Department of Shipping, the national maritime regulator." },
-                    { label: 'Department of Shipping', text: 'Appointment booking and Bangla/English complaint modules for the <a href="https://erp.dos.gov.bd/" target="_blank" rel="noopener" class="text-primary hover:underline">ERP portal</a> of Bangladesh\'s maritime regulator, with Laravel and React.' },
+                    {
+                        label: 'SaaS',
+                        text: 'Inventory app for Amazon sellers, with Stripe subscriptions. It parsed emails from many online stores with PHP regex to track orders, shipments, cancellations and refunds, with manual entry for every step from supplier to shipment or refund. A companion Chrome extension worked as an FBA calculator.',
+                    },
+                    {
+                        label: 'Payments',
+                        text: "Payment gateway with bKash, Nagad, Dutch-Bangla Bank, City Bank, Eastern Bank and 3 more, including merchant API, fees and withdrawals. Used by Bangladesh's Department of Shipping, the national maritime regulator.",
+                    },
+                    {
+                        label: 'Department of Shipping',
+                        text: 'Appointment booking and Bangla/English complaint modules for the <a href="https://erp.dos.gov.bd/" target="_blank" rel="noopener" class="text-primary hover:underline">ERP portal</a> of Bangladesh\'s maritime regulator, with Laravel and React.',
+                    },
                 ],
             },
             stsolutions: {
@@ -116,9 +160,18 @@ const en = {
                 dates: 'Apr 2019 – Dec 2019',
                 promotions: [],
                 bullets: [
-                    { label: 'Airlines', text: "Built the US-Bangla Airlines app (50k+ users) and a RESTful API wrapper around its foreign booking provider's API, which wasn't efficient for mobile. Also maintained Regent Airways' website and apps. Across both, 500+ transactions per hour." },
-                    { label: 'Events', text: 'Event management platform with seat booking, QR code tickets, promo codes and online payments (bKash and online banking), built with Laravel and Vue.js.' },
-                    { label: 'Admission', text: 'School admission platform where parents find schools, read circulars and apply online, with a mobile API secured by Laravel Passport.' },
+                    {
+                        label: 'Airlines',
+                        text: "Built the US-Bangla Airlines app (50k+ users) and a RESTful API wrapper around its foreign booking provider's API, which wasn't efficient for mobile. Also maintained Regent Airways' website and apps. Across both, 500+ transactions per hour.",
+                    },
+                    {
+                        label: 'Events',
+                        text: 'Event management platform with seat booking, QR code tickets, promo codes and online payments (bKash and online banking), built with Laravel and Vue.js.',
+                    },
+                    {
+                        label: 'Admission',
+                        text: 'School admission platform where parents find schools, read circulars and apply online, with a mobile API secured by Laravel Passport.',
+                    },
                 ],
             },
         },
@@ -130,12 +183,36 @@ const en = {
         workIntro: 'Production systems I have built at work.',
         viewLive: 'View Live',
         work: {
-            skyticket: { name: 'skyticket.jp', role: 'Architect', text: 'Major Japanese travel booking platform (OTA), moving to microservices with Kafka & Elasticsearch. One of its lead backend architects. Moving services from PHP to Go cut API response time from 800 ms to 200 ms.' },
-            payment: { name: 'Payment Gateway', role: 'Cloud & SRE', text: 'Global payment gateway behind skyticket, PCI DSS compliant. Managing its cloud infrastructure and reliability, with vulnerability scanning in Tenable.' },
-            amazon: { name: 'Amazon Seller SaaS', role: 'Full Stack', text: 'Inventory SaaS for Amazon sellers that tracked orders, shipments and refunds by parsing store emails, with Stripe subscriptions. Its companion Chrome extension, an FBA calculator, gave a Go / No-Go on each deal using web scraping and the Keepa API.' },
-            paysenz: { name: 'Paysenz', role: 'Payments', text: "Payment gateway connecting merchants to bKash, Nagad, Dutch-Bangla Bank, City Bank, Eastern Bank and 3 more, with a merchant API, fee rates and withdrawals. Used by Bangladesh's Department of Shipping, the national maritime regulator." },
-            usbangla: { name: 'US Bangla App', role: 'API Dev', text: "Official airline app and its backend: a RESTful wrapper around the foreign booking provider's API, built for mobile. OAuth 2.0 with Laravel Passport and SSLCommerz payments." },
-            events: { name: 'Event Management', role: 'Full Stack', text: 'Event management platform with ticket booking, seat assignment, QR code tickets, promo codes, referrals and online payments through a local gateway (bKash and online banking).' },
+            skyticket: {
+                name: 'skyticket.jp',
+                role: 'Architect',
+                text: 'Major Japanese travel booking platform (OTA), moving to microservices with Kafka & Elasticsearch. One of its lead backend architects. Moving services from PHP to Go cut API response time from 800 ms to 200 ms.',
+            },
+            payment: {
+                name: 'Payment Gateway',
+                role: 'Cloud & SRE',
+                text: 'Global payment gateway behind skyticket, PCI DSS compliant. Managing its cloud infrastructure and reliability, with vulnerability scanning in Tenable.',
+            },
+            amazon: {
+                name: 'Amazon Seller SaaS',
+                role: 'Full Stack',
+                text: 'Inventory SaaS for Amazon sellers that tracked orders, shipments and refunds by parsing store emails, with Stripe subscriptions. Its companion Chrome extension, an FBA calculator, gave a Go / No-Go on each deal using web scraping and the Keepa API.',
+            },
+            paysenz: {
+                name: 'Paysenz',
+                role: 'Payments',
+                text: "Payment gateway connecting merchants to bKash, Nagad, Dutch-Bangla Bank, City Bank, Eastern Bank and 3 more, with a merchant API, fee rates and withdrawals. Used by Bangladesh's Department of Shipping, the national maritime regulator.",
+            },
+            usbangla: {
+                name: 'US Bangla App',
+                role: 'API Dev',
+                text: "Official airline app and its backend: a RESTful wrapper around the foreign booking provider's API, built for mobile. OAuth 2.0 with Laravel Passport and SSLCommerz payments.",
+            },
+            events: {
+                name: 'Event Management',
+                role: 'Full Stack',
+                text: 'Event management platform with ticket booking, seat assignment, QR code tickets, promo codes, referrals and online payments through a local gateway (bKash and online banking).',
+            },
         },
         ossTitle: 'Open Source',
         ossIntro: 'Personal projects where I go deep on one topic at a time.',
@@ -181,17 +258,53 @@ const en = {
         educationTitle: 'Education & Certifications',
         verifyOn: 'Verify on {site}',
         certs: {
-            bsc: { title: 'B.Sc in Computer Science & Engineering', issuer: 'Daffodil International University', date: 'Graduated Jan 2019 · GPA: 3.79 / 4.00', text: 'Algorithms, data structures, databases, networking and software engineering.' },
-            aws: { title: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', date: 'Oct 2026 – Oct 2029', text: 'Designing secure, resilient and cost-efficient systems on AWS.' },
-            csm: { title: 'Certified ScrumMaster® (CSM)', issuer: 'Scrum Alliance', date: 'Jun 2025 – Jun 2027', text: 'Sprint planning, reviews, retros and helping teams ship in short cycles.' },
-            sql: { title: 'SQL (Advanced)', issuer: 'HackerRank', date: 'Jan 2025', text: 'Complex joins, subqueries, aggregations and writing efficient queries.' },
+            bsc: {
+                title: 'B.Sc in Computer Science & Engineering',
+                issuer: 'Daffodil International University',
+                date: 'Graduated Jan 2019 · GPA: 3.79 / 4.00',
+                text: 'Algorithms, data structures, databases, networking and software engineering.',
+            },
+            aws: {
+                title: 'AWS Certified Solutions Architect – Associate',
+                issuer: 'Amazon Web Services',
+                date: 'Oct 2026 – Oct 2029',
+                text: 'Designing secure, resilient and cost-efficient systems on AWS.',
+            },
+            csm: {
+                title: 'Certified ScrumMaster® (CSM)',
+                issuer: 'Scrum Alliance',
+                date: 'Jun 2025 – Jun 2027',
+                text: 'Sprint planning, reviews, retros and helping teams ship in short cycles.',
+            },
+            sql: {
+                title: 'SQL (Advanced)',
+                issuer: 'HackerRank',
+                date: 'Jan 2025',
+                text: 'Complex joins, subqueries, aggregations and writing efficient queries.',
+            },
         },
         recognitionTitle: 'Recognition',
         awards: {
-            silver: { title: 'Silver Award', date: 'Jul 2026', text: 'For adaptability and grit through every company change. One of the first engineers hired, and still on the team.' },
-            integrity: { title: 'Best Integrity Award', date: 'Jul 2024', text: 'For honesty and ownership, always doing the right thing and owning the result.' },
-            employee: { title: 'Best Employee Award', date: 'Feb 2024', text: 'For overall performance and impact on the team, recognized company-wide.' },
-            teamwork: { title: 'Best Teamwork Award', date: 'Jul 2023', text: 'For clear communication and close collaboration across teams, helping others ship on time.' },
+            silver: {
+                title: 'Silver Award',
+                date: 'Jul 2026',
+                text: 'For adaptability and grit through every company change. One of the first engineers hired, and still on the team.',
+            },
+            integrity: {
+                title: 'Best Integrity Award',
+                date: 'Jul 2024',
+                text: 'For honesty and ownership, always doing the right thing and owning the result.',
+            },
+            employee: {
+                title: 'Best Employee Award',
+                date: 'Feb 2024',
+                text: 'For overall performance and impact on the team, recognized company-wide.',
+            },
+            teamwork: {
+                title: 'Best Teamwork Award',
+                date: 'Jul 2023',
+                text: 'For clear communication and close collaboration across teams, helping others ship on time.',
+            },
         },
         languagesTitle: 'Languages',
         languages: {
