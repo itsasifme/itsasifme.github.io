@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import { type Lang, useContent } from '../i18n';
+
+interface Props { lang: Lang }
+const t = useContent(Astro.props.lang);
+const socials = [
+    { href: site.linkedin, label: 'LinkedIn', icon: 'fab fa-linkedin', hover: 'hover:text-[#0A66C2]' },
+    { href: site.github, label: 'GitHub', icon: 'fab fa-github-square', hover: 'hover:text-[#8957E5]' },
+    { href: site.hackerrank, label: 'HackerRank', icon: 'fab fa-hackerrank', hover: 'hover:text-[#00EA64]' },
+];
+---
+<footer id="contact" class="bg-slate-900 dark:bg-black text-white py-16 border-t border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-3">{t.footer.title}<img src="/images/emoji/handshake.gif" alt="" aria-hidden="true" class="inline h-9 w-9 ml-2 -mt-1 align-middle"></h2>
+        <p class="text-slate-400 mb-8" set:html={t.footer.text} />
+        <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 px-6 py-3 mb-8 rounded-lg bg-primary hover:bg-blue-700 text-white font-semibold text-lg transition">
+            <i class="fas fa-envelope"></i> {site.email}
+        </a>
+        <div class="flex justify-center gap-8 mb-8">
+            {socials.map((s) => (
+                <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class={`text-4xl ${s.hover} transition transform hover:scale-110`}><i class={s.icon}></i></a>
+            ))}
+        </div>
+        <p class="text-slate-500 text-sm">© <span id="year">2026</span> Md Asif Rahman. {t.footer.place}</p>
+        <script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </div>
+</footer>

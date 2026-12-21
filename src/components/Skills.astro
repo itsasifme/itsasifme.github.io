@@ -1,0 +1,51 @@
+---
+import SkillIcon from './SkillIcon.astro';
+import { aiTools, aiUses, skillGroups } from '../data/skills';
+import { term, type Lang, useContent } from '../i18n';
+
+interface Props { lang: Lang }
+const t = useContent(Astro.props.lang);
+const s = t.skills;
+const cardClass = 'skill-card glass-card sim-frost group p-8 rounded-3xl border border-slate-100 dark:border-slate-700 transition-transform duration-500 ease-out motion-safe:transform-gpu hover:-translate-y-3 hover:scale-105 hover:shadow-2xl';
+const titleClass = 'font-bold text-xl text-center text-slate-900 dark:text-white mb-6 pb-3 border-b border-slate-200/50 dark:border-slate-700/50';
+---
+<section id="arsenal" class="py-24 bg-transparent transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-white"><img src="/images/emoji/gear.webp" alt="" aria-hidden="true" class="inline h-9 w-9 mr-2 -mt-1 align-middle">{s.title}</h2>
+            <p class="mt-4 text-slate-500 dark:text-slate-400 text-lg">{s.intro}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            {skillGroups.map((g, i) => (
+                <div data-aos="fade-up" data-aos-delay={(i % 3) * 100} class="h-full">
+                    <div class={`${cardClass} h-full`}>
+                        <h3 class={titleClass}>{s.groups[g.id as keyof typeof s.groups]}</h3>
+                        <div class="grid grid-cols-3 gap-6">
+                            {g.items.map((item) => <SkillIcon skill={item} label={term(t, item.label)} />)}
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="100">
+            <div class={cardClass}>
+                <h3 class={titleClass}>{s.ai.title}</h3>
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="grid grid-cols-4 gap-6">
+                        {aiTools.map((item) => <SkillIcon skill={item} label={item.label} />)}
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">{s.ai.text}</p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+                            {aiUses.map((u) => (
+                                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"><i class={`${u.icon} text-primary`}></i>{s.ai.uses[u.id]}</span>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

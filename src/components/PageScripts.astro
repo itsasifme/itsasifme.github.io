@@ -1,0 +1,200 @@
+---
+// Scroll animations, the dark mode toggle and the network background.
+---
+<script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script is:inline>
+    // Init Animation
+    AOS.init({
+        once: true,
+        offset: 50,
+        duration: 800,
+        easing: 'ease-out-cubic',
+    });
+
+    // Remove inline transforms AOS leaves on elements so :hover CSS can override them
+    // Timeout covers AOS duration + delays; adjust if you change AOS timings
+    setTimeout(() => {
+        document.querySelectorAll('[data-aos]').forEach(el => {
+            // only clear transform style if present
+            if (el.style && el.style.transform) el.style.transform = '';
+        });
+    }, 1200);
+
+    // Dark Mode Logic
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('theme-toggle-light-icon');
+    const moonIcon = document.getElementById('theme-toggle-dark-icon');
+    const html = document.documentElement;
+
+    // Check local storage or system preference
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        html.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+    } else {
+        html.classList.remove('dark');
+        moonIcon.classList.remove('hidden');
+    }
+
+    // Toggle Event
+    toggleBtn.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        
+        if (html.classList.contains('dark')) {
+            localStorage.theme = 'dark';
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            localStorage.theme = 'light';
+            moonIcon.classList.remove('hidden');
+            sunIcon.classList.add('hidden');
+        }
+    });
+    
+    // Mobile Toggle Logic
+    const mobToggle = document.getElementById('theme-toggle-mobile');
+    const mobSun = document.getElementById('theme-toggle-light-icon-mobile');
+    const mobMoon = document.getElementById('theme-toggle-dark-icon-mobile');
+
+    // Initial Mobile Icon State
+    if (html.classList.contains('dark')) {
+        mobSun.classList.remove('hidden');
+    } else {
+        mobMoon.classList.remove('hidden');
+    }
+
+    mobToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        if (html.classList.contains('dark')) {
+            localStorage.theme = 'dark';
+            mobSun.classList.remove('hidden');
+            mobMoon.classList.add('hidden');
+            // Sync desktop icons
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            localStorage.theme = 'light';
+            mobMoon.classList.remove('hidden');
+            mobSun.classList.add('hidden');
+            // Sync desktop icons
+            moonIcon.classList.remove('hidden');
+            sunIcon.classList.add('hidden');
+        }
+    });
+
+    // Interactive Canvas Network Effect
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    // Resize Canvas
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+    }
+
+    // Particle Class
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.5; // Slow velocity
+            this.vy = (Math.random() - 0.5) * 0.5;
+            this.size = Math.random() * 2 + 1;
+        }
+
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+
+            // Bounce off edges
+            if (this.x < 0 || this.x > width) this.vx *= -1;
+            if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = html.classList.contains('dark') ? 'rgba(255, 255, 255, 0.2)' : 'rgba(37, 99, 235, 0.2)'; // White/Blue based on theme
+            ctx.fill();
+        }
+    }
+
+    // Initialize Particles
+    function initParticles() {
+        particles = [];
+        // Density follows the screen width, capped so big screens stay smooth
+        const numParticles = Math.min(Math.floor(width / 15), 90);
+        for (let i = 0; i < numParticles; i++) {
+            particles.push(new Particle());
+        }
+    }
+
+    // Track Mouse
+    const mouse = { x: null, y: null };
+    window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
+    // Animation Loop
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        
+        // Determine Line Color based on Theme
+        const isDark = html.classList.contains('dark');
+        const lineColor = isDark ? '255, 255, 255' : '37, 99, 235'; // White vs Blue
+
+        particles.forEach((p, i) => {
+            p.update();
+            p.draw();
+
+            // Connect to Mouse
+            if (mouse.x != null) {
+                const dx = p.x - mouse.x;
+                const dy = p.y - mouse.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 150) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(${lineColor}, ${1 - distance / 150})`;
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+            }
+
+            // Connect to nearby particles. Only check the ones after this one,
+            // so each pair is checked once, not twice.
+            for (let j = i + 1; j < particles.length; j++) {
+                const p2 = particles[j];
+                const dx = p.x - p2.x;
+                const dy = p.y - p2.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if(dist < 100) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(${lineColor}, ${0.1 - dist/1000})`; // Very faint lines
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.stroke();
+                }
+            }
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    // Event Listeners
+    window.addEventListener('resize', resize);
+    resize();
+    // Keep the background still for people who ask for less motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        particles.forEach(p => p.draw());
+    } else {
+        animate();
+    }
+
+</script>
