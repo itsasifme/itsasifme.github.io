@@ -1,24 +1,31 @@
 ---
 import "../styles/global.css";
+import { site } from "../data/site";
+import { type Lang, useContent } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useContent(lang);
+const url = new URL(Astro.url.pathname, site.url).href;
 ---
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md Asif Rahman | Lead Backend & Cloud Engineer</title>
-    <meta name="description" content="Lead Backend &amp; Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users.">
-    <link rel="canonical" href="https://itsasif.me/">
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description}>
+    <link rel="canonical" href={url}>
 
     <!-- Link previews on LinkedIn, Slack and other sites -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://itsasif.me/">
-    <meta property="og:title" content="Md Asif Rahman | Lead Backend & Cloud Engineer">
-    <meta property="og:description" content="Lead Backend &amp; Cloud Engineer (7+ years). I build scalable web apps and APIs in Go and Laravel, from idea to production. My work spans architecture, hands-on development, cloud infrastructure, CI/CD and GitOps, currently for travel-booking platforms with millions of users. EU Blue Card eligible · Open to the right role, remote or relocation.">
+    <meta property="og:url" content={url}>
+    <meta property="og:title" content={t.meta.title}>
+    <meta property="og:description" content={t.meta.ogDescription}>
     <meta property="og:image" content="https://itsasif.me/images/og.png?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Md Asif Rahman, Lead Backend and Cloud Engineer">
+    <meta property="og:image:alt" content={t.meta.ogImageAlt}>
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
