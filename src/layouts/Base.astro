@@ -1,4 +1,17 @@
 ---
+// Fonts and icons are bundled with the site, so nothing loads from Google or a CDN
+import "@fontsource/inter/300.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "devicon/devicon.min.css";
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
+import "@fortawesome/fontawesome-free/css/brands.min.css";
+import "aos/dist/aos.css";
+// Site styles last, so Tailwind classes win over the icon CSS (as with the old CDN files)
 import "../styles/global.css";
 import { site } from "../data/site";
 import { homePath, languages, type Lang, useContent } from "../i18n";
@@ -14,6 +27,12 @@ const langs = Object.keys(languages) as Lang[];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script is:inline>
+        // Set dark mode before the page paints, so it never flashes light first.
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description}>
     <link rel="canonical" href={url}>
@@ -55,17 +74,6 @@ const langs = Object.keys(languages) as Lang[];
         ]
     }
     </script>
-
-    
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <script is:inline defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 </head>
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-primary selection:text-white overflow-x-hidden transition-colors duration-300">
 <slot />

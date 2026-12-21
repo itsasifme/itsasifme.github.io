@@ -2,6 +2,10 @@
 // GitHub Pages serves this one file for every missing URL, in any language.
 // It shows English, and switches to German for /de/ links or German readers.
 import "../styles/global.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
 import { homePath, languages, type Lang, useContent } from "../i18n";
 
 const langs = Object.keys(languages) as Lang[];
@@ -15,7 +19,6 @@ const langs = Object.keys(languages) as Lang[];
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <script is:inline>
         // Use the same light or dark theme as the main page.
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
