@@ -16,16 +16,17 @@ const t = useContent(Astro.props.lang);
     aria-checked="false"
     aria-label={t.nav.darkMode}
     data-theme-toggle
-    class="relative inline-flex items-center w-16 h-8 p-0.5 shrink-0 rounded-full border border-slate-300 dark:border-slate-600 bg-white/70 dark:bg-slate-800/70 hover:border-primary dark:hover:border-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    class="relative block w-16 h-8 shrink-0 rounded-full border border-slate-300 dark:border-slate-600 bg-white/70 dark:bg-slate-800/70 hover:border-primary dark:hover:border-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 >
+    <!-- Inside is 62 x 30 px. Knob and icons share the same two 24 px spots, 3 px from each edge. -->
     <span
-        class="absolute top-0.5 left-0.5 w-7 h-7 rounded-full bg-gradient-to-r from-primary to-purple-600 shadow-md transition-transform duration-300 ease-out dark:translate-x-8"
+        class="absolute top-[3px] left-[3px] w-6 h-6 rounded-full bg-gradient-to-r from-primary to-purple-600 shadow-md transition-transform duration-300 ease-out dark:translate-x-8"
         aria-hidden="true"
     ></span>
-    <span class="relative w-7 h-7 flex items-center justify-center" aria-hidden="true">
-        <i class="fas fa-sun text-sm text-white dark:text-slate-400 transition-colors"></i>
+    <span class="absolute top-[3px] left-[3px] w-6 h-6 flex items-center justify-center" aria-hidden="true">
+        <i class="fas fa-sun text-xs leading-none text-white dark:text-slate-400 transition-colors"></i>
     </span>
-    <span class="relative w-7 h-7 ml-1 flex items-center justify-center" aria-hidden="true">
-        <i class="fas fa-moon text-sm text-slate-400 dark:text-white transition-colors"></i>
+    <span class="absolute top-[3px] left-[35px] w-6 h-6 flex items-center justify-center" aria-hidden="true">
+        <i class="fas fa-moon text-xs leading-none text-slate-400 dark:text-white transition-colors"></i>
     </span>
 </button>
