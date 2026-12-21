@@ -27,6 +27,9 @@ jobs:
 
       - run: npm ci
 
+      # Catches type errors, like a German string missing from de.ts
+      - run: npm run check
+
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v5
