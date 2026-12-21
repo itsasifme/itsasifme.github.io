@@ -182,8 +182,8 @@ const en = {
         verifyOn: 'Verify on {site}',
         certs: {
             bsc: { title: 'B.Sc in Computer Science & Engineering', issuer: 'Daffodil International University', date: 'Graduated Jan 2019 · GPA: 3.79 / 4.00', text: 'Algorithms, data structures, databases, networking and software engineering.' },
-            aws: { title: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', date: 'Oct 2026 - Oct 2029', text: 'Designing secure, resilient and cost-efficient systems on AWS.' },
-            csm: { title: 'Certified ScrumMaster® (CSM)', issuer: 'Scrum Alliance', date: 'Jun 2025 - Jun 2027', text: 'Sprint planning, reviews, retros and helping teams ship in short cycles.' },
+            aws: { title: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', date: 'Oct 2026 – Oct 2029', text: 'Designing secure, resilient and cost-efficient systems on AWS.' },
+            csm: { title: 'Certified ScrumMaster® (CSM)', issuer: 'Scrum Alliance', date: 'Jun 2025 – Jun 2027', text: 'Sprint planning, reviews, retros and helping teams ship in short cycles.' },
             sql: { title: 'SQL (Advanced)', issuer: 'HackerRank', date: 'Jan 2025', text: 'Complex joins, subqueries, aggregations and writing efficient queries.' },
         },
         recognitionTitle: 'Recognition',

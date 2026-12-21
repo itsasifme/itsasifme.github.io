@@ -13,7 +13,7 @@ export const awards = [
     { id: 'teamwork', icon: 'fas fa-users', circle: 'bg-green-50/50 dark:bg-green-900/30 text-green-500' },
 ] as const;
 
-export const awardsOrg = 'Adventure Dhaka Limited';
+export const awardsOrg = 'Adventure Dhaka Ltd';
 
 export const spokenLanguages = [
     { id: 'english', icon: 'fas fa-comments text-indigo-500 dark:text-indigo-400' },
