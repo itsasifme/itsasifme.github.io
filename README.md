@@ -29,6 +29,8 @@ It's a static [Astro](https://astro.build) site in English and German (`/de/`).
 ```bash
 npm install
 npm run dev       # http://localhost:4321
+npm run lint      # ESLint and Prettier
+npm run format    # fixes formatting
 npm run check     # type check, catches missing translations
 npm run build     # builds the site into dist/
 npm run preview   # serves dist/
@@ -47,4 +49,4 @@ The Links workflow checks every link on the site with [lychee](https://lychee.cl
 
 ## Deploy
 
-The Deploy workflow type checks, builds and tests the site on every push and pull request, and publishes it to GitHub Pages from `main`.
+The Deploy workflow lints, type checks, builds and tests the site on every push and pull request, and publishes it to GitHub Pages from `main`.
