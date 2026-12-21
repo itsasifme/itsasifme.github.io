@@ -1,0 +1,68 @@
+---
+// "At a Glance" and "Recent Impact" rows under the hero.
+import EmojiHeading from './EmojiHeading.astro';
+import { glance, impact } from '../data/stats';
+import { type Lang, useContent } from '../i18n';
+
+interface Props {
+    lang: Lang;
+}
+const t = useContent(Astro.props.lang);
+---
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 lg:mt-28 relative z-10">
+    <EmojiHeading
+        as="h3"
+        emoji="eyes.webp"
+        text={t.glance.title}
+        class="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center"
+    />
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {glance.map((g, i) => {
+            const s = t.glance.items[g.id];
+            return (
+                <div
+                    class="glass-card sim-frost rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-700"
+                    data-aos="fade-up"
+                    data-aos-delay={i * 100}
+                >
+                    <div class={`w-12 h-12 mx-auto mb-3 rounded-full ${g.circle} flex items-center justify-center`}>
+                        <i class={g.icon}></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        {s.value}
+                    </div>
+                    <div class="text-sm font-semibold text-primary mt-1">{s.label}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">{s.note}</div>
+                </div>
+            );
+        })}
+    </div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 relative z-10">
+    <EmojiHeading
+        as="h3"
+        emoji="chart.webp"
+        text={t.impact.title}
+        class="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center"
+    />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {impact.map((m, i) => {
+            const s = t.impact.items[m.id];
+            return (
+                <div
+                    class="rounded-2xl p-6 text-center bg-white/85 dark:bg-slate-900/85 border border-slate-100 dark:border-slate-700 shadow-sm"
+                    data-aos="fade-up"
+                    data-aos-delay={i * 100}
+                >
+                    <div class={`w-12 h-12 mx-auto mb-3 rounded-full ${m.circle} flex items-center justify-center`}>
+                        <i class={m.icon}></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{s.value}</div>
+                    <div class="text-sm font-semibold text-primary mt-1">{s.label}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">{s.note}</div>
+                </div>
+            );
+        })}
+    </div>
+</div>

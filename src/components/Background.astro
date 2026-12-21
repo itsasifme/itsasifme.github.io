@@ -1,0 +1,117 @@
+---
+import EmojiHeading from './EmojiHeading.astro';
+import { awards, awardsOrg, certs, spokenLanguages } from '../data/background';
+import { type Lang, useContent } from '../i18n';
+
+interface Props {
+    lang: Lang;
+}
+const t = useContent(Astro.props.lang);
+const b = t.background;
+---
+
+<section
+    id="education"
+    class="py-24 bg-transparent border-t border-slate-200/20 dark:border-slate-800/20 transition-colors duration-300"
+>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <EmojiHeading
+            emoji="star.webp"
+            text={b.title}
+            class="text-3xl font-bold text-slate-900 dark:text-white mb-16 text-center"
+        />
+        <div class="grid md:grid-cols-2 gap-12">
+            <div data-aos="fade-right" class="flex flex-col">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                    <img src="/images/emoji/grad.gif" alt="" aria-hidden="true" class="h-8 w-8" /> {b.educationTitle}
+                </h3>
+                <div class="flex-1 flex flex-col gap-4 [&>*]:flex-1">
+                    {certs.map((c) => {
+                        const x = b.certs[c.id];
+                        const verify = 'verify' in c ? c.verify : undefined;
+                        return (
+                            <div class="glass-card sim-frost group p-6 flex items-center gap-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-transform duration-500 ease-out motion-safe:transform-gpu hover:-translate-y-3 hover:shadow-2xl">
+                                <span class="w-14 h-14 bg-white rounded-xl p-2 flex items-center justify-center flex-shrink-0 shadow-sm">
+                                    <img
+                                        src={c.logo}
+                                        loading="lazy"
+                                        decoding="async"
+                                        alt={c.alt}
+                                        class="max-w-full max-h-full object-contain"
+                                    />
+                                </span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">{x.title}</h4>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">{x.issuer}</p>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                                        {x.date}
+                                        {verify && (
+                                            <Fragment>
+                                                {' '}
+                                                ·{' '}
+                                                <a
+                                                    href={verify.href}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    class="text-primary hover:underline"
+                                                >
+                                                    {b.verifyOn.replace('{site}', verify.site)}
+                                                </a>
+                                            </Fragment>
+                                        )}
+                                    </p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">{x.text}</p>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+
+            <div data-aos="fade-left" class="flex flex-col">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                    <img src="/images/emoji/trophy.webp" alt="" aria-hidden="true" class="h-8 w-8" />{' '}
+                    {b.recognitionTitle}
+                </h3>
+                <div class="flex-1 flex flex-col gap-4 [&>*]:flex-1">
+                    {awards.map((a) => {
+                        const x = b.awards[a.id];
+                        return (
+                            <div class="flex items-center gap-4 glass-card sim-frost p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-transform duration-500 ease-out hover:-translate-y-3 hover:scale-105 hover:shadow-2xl motion-safe:transform-gpu group">
+                                <div
+                                    class={`${a.circle} w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:scale-110`}
+                                >
+                                    <i class={`${a.icon} text-xl`}></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">{x.title}</h4>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">{awardsOrg}</p>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">{x.date}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">{x.text}</p>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 text-center" data-aos="fade-up">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center justify-center gap-2">
+                <img src="/images/emoji/globe.webp" alt="" aria-hidden="true" class="h-8 w-8" /> {b.languagesTitle}
+            </h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                {spokenLanguages.map((l) => {
+                    const x = b.languages[l.id];
+                    return (
+                        <div class="glass-card sim-frost flex items-center gap-3 px-5 py-3 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                            <i class={l.icon}></i>
+                            <span class="font-semibold text-slate-900 dark:text-white">{x.name}</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">{x.level}</span>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    </div>
+</section>
