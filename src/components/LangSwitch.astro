@@ -1,19 +1,14 @@
 ---
-// EN | DE links in the menu. The current language is highlighted.
-import { homePath, languages, type Lang, useContent } from '../i18n';
+// A globe button in the menu that links to the page in the other language,
+// e.g. "DE" on the English page and "EN" on the German one.
+import { homePath, languages, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = useContent(lang);
-const langs = Object.keys(languages) as Lang[];
+const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 ---
-<div class="flex items-center gap-1.5 text-sm font-semibold" role="group" aria-label={t.nav.language}>
-    {langs.map((l, i) => (
-        <Fragment>
-            {i > 0 && <span class="text-slate-300 dark:text-slate-600" aria-hidden="true">|</span>}
-            {l === lang
-                ? <span class="text-primary" aria-current="page">{l.toUpperCase()}</span>
-                : <a href={homePath[l]} hreflang={l} lang={l} data-lang={l} title={languages[l]} class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition">{l.toUpperCase()}</a>}
-        </Fragment>
-    ))}
-</div>
+{others.map((l) => (
+    <a href={homePath[l]} hreflang={l} lang={l} data-lang={l} aria-label={languages[l]} title={languages[l]} class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <i class="fas fa-globe" aria-hidden="true"></i>{l.toUpperCase()}
+    </a>
+))}
