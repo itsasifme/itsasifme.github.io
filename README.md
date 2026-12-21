@@ -16,13 +16,19 @@ Portfolio website built with Astro, Tailwind CSS and Alpine.js, with my experien
 
 The source of my portfolio site, live at [itsasif.me](https://itsasif.me).
 
-It's a static [Astro](https://astro.build) site. The page lives in `src/pages`, the styles in `src/styles/global.css`, and images and other files served as they are in `public/`.
+It's a static [Astro](https://astro.build) site in English and German (`/de/`).
+
+- `src/i18n/` has all the text, one file per language. `de.ts` must have the same keys as `en.ts`, and `npm run check` fails if one is missing.
+- `src/data/` has links, logos, icons and colors, the same in every language.
+- `src/components/` builds the page from both.
+- `public/` has images and other files served as they are.
 
 ## Run it locally
 
 ```bash
 npm install
 npm run dev       # http://localhost:4321
+npm run check     # type check, catches missing translations
 npm run build     # builds the site into dist/
 npm run preview   # serves dist/
 ```
