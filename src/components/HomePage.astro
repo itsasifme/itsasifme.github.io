@@ -1,0 +1,37 @@
+---
+// The whole one-page site, in one language.
+import Base from "../layouts/Base.astro";
+import Nav from "./Nav.astro";
+import Hero from "./Hero.astro";
+import Stats from "./Stats.astro";
+import Experience from "./Experience.astro";
+import Projects from "./Projects.astro";
+import Skills from "./Skills.astro";
+import Background from "./Background.astro";
+import Footer from "./Footer.astro";
+import LangBanner from "./LangBanner.astro";
+import PageScripts from "./PageScripts.astro";
+import type { Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang}>
+    <canvas id="network-canvas"></canvas>
+
+    <Nav lang={lang} />
+
+    <section id="about" class="pt-32 pb-20 lg:pt-48 lg:pb-32 relative overflow-hidden">
+        <Hero lang={lang} />
+        <Stats lang={lang} />
+    </section>
+
+    <Experience lang={lang} />
+    <Projects lang={lang} />
+    <Skills lang={lang} />
+    <Background lang={lang} />
+    <Footer lang={lang} />
+
+    <LangBanner lang={lang} />
+    <PageScripts />
+</Base>

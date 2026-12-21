@@ -1,12 +1,13 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
-import { type Lang, useContent } from "../i18n";
+import { homePath, languages, type Lang, useContent } from "../i18n";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useContent(lang);
 const url = new URL(Astro.url.pathname, site.url).href;
+const langs = Object.keys(languages) as Lang[];
 ---
 <!DOCTYPE html>
 <html lang={lang} class="scroll-smooth">
@@ -16,9 +17,12 @@ const url = new URL(Astro.url.pathname, site.url).href;
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description}>
     <link rel="canonical" href={url}>
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath[l], site.url).href}>)}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePath.en, site.url).href}>
 
     <!-- Link previews on LinkedIn, Slack and other sites -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content={t.meta.locale}>
     <meta property="og:url" content={url}>
     <meta property="og:title" content={t.meta.title}>
     <meta property="og:description" content={t.meta.ogDescription}>
