@@ -4,7 +4,7 @@ export const jobs = [
         id: 'adventure',
         company: 'Adventure Dhaka Ltd',
         current: true,
-        logo: { src: '/images/logos/adventure.svg', alt: 'Adventure, Inc.', img: 'h-4', box: 'bg-white' },
+        logo: { src: '/images/logos/adventure.svg', alt: 'Adventure Dhaka Ltd', img: 'h-4', box: 'bg-white' },
     },
     {
         id: 'unlocklive',
