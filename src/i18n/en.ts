@@ -103,30 +103,16 @@ const en = {
                 bullets: [
                     {
                         label: 'Architecture',
-                        text: 'One of the lead backend architects for skyticket.jp and skyticket.com.',
+                        text: 'One of the lead backend architects for skyticket.jp and skyticket.com, with backend APIs for web and mobile apps serving millions of users.',
                     },
-                    { label: 'Scale', text: 'Backend APIs for web and mobile apps serving millions of users.' },
                     {
                         label: 'Microservices',
-                        text: 'Moving the skyticket monolith to microservices with Laravel, Go and AWS.',
+                        text: 'Moving the skyticket monolith to microservices with Laravel, Go and AWS, including hotel services in Go with Kafka and Elasticsearch, and PHP services rewritten in Go with concurrency.',
                     },
                     { label: 'Airline booking', text: 'Flight search and booking through GDS and NDC providers.' },
-                    { label: 'Hotels', text: 'Hotel services in Go, with Kafka and Elasticsearch.' },
-                    {
-                        label: 'Performance',
-                        text: 'Moved skyticket services from PHP to Go with concurrency, cutting API response time from 800 ms to 200 ms.',
-                    },
                     {
                         label: 'Cloud and SRE',
-                        text: 'Cloud infrastructure for the PCI DSS compliant global payment gateway, with AWS, Terraform, Kubernetes and Argo CD.',
-                    },
-                    {
-                        label: 'Reliability',
-                        text: '99.9% uptime on EKS with ALB, WAF, Route 53, auto scaling and rolling updates.',
-                    },
-                    {
-                        label: 'Cost',
-                        text: 'Cut AWS costs by 30% by moving rarely used data to S3 Glacier and Glacier Deep Archive.',
+                        text: 'Cloud infrastructure for the PCI DSS compliant global payment gateway, with AWS, Terraform, Kubernetes and Argo CD. EKS with ALB, WAF, Route 53, auto scaling and rolling updates, and rarely used data archived to S3 Glacier.',
                     },
                     { label: 'Testing', text: '100% line and branch coverage with automated tests.' },
                     { label: 'Leadership', text: 'Led teams of up to 30+ engineers, as a Certified ScrumMaster®.' },
@@ -186,7 +172,7 @@ const en = {
             skyticket: {
                 name: 'skyticket.jp',
                 role: 'Architect',
-                text: 'Major Japanese travel booking platform (OTA), moving to microservices with Kafka & Elasticsearch. One of its lead backend architects. Moving services from PHP to Go cut API response time from 800 ms to 200 ms.',
+                text: 'Major Japanese travel booking platform (OTA), moving to microservices with Kafka & Elasticsearch. One of its lead backend architects, moving services from PHP to Go.',
             },
             payment: {
                 name: 'Payment Gateway',
@@ -214,8 +200,8 @@ const en = {
                 text: 'Event management platform with ticket booking, seat assignment, QR code tickets, promo codes, referrals and online payments through a local gateway (bKash and online banking).',
             },
         },
-        ossTitle: 'Open Source',
-        ossIntro: 'Personal projects where I go deep on one topic at a time.',
+        ossTitle: 'Personal Projects',
+        ossIntro: 'Side projects where I go deep on one topic at a time.',
         oss: {
             'go-mastery': 'Go idioms, concurrency patterns and the standard library, with runnable examples.',
             'terraform-aws-mastery': 'AWS with Terraform: dev, staging and prod, reusable modules and S3 remote state.',
