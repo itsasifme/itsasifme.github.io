@@ -11,9 +11,7 @@ Alpine.start();
 AOS.init({
     once: true,
     offset: 50,
-    duration: 400,
-    // Show everything at once for people who ask for less motion
-    disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    duration: 800,
     easing: 'ease-out-cubic',
 });
 
