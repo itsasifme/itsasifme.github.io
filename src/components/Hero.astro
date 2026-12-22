@@ -14,15 +14,17 @@ const chips = [
     { icon: 'fas fa-chalkboard-teacher text-orange-600 dark:text-orange-400', text: h.chips.mentorship },
 ];
 const buttons = [
-    { href: `mailto:${site.email}`, icon: 'fas fa-envelope text-red-500', text: h.emailMe, external: false },
+    { href: `mailto:${site.email}`, icon: 'fas fa-envelope', text: h.emailMe, external: false, primary: true },
     { href: site.linkedin, icon: 'fab fa-linkedin text-blue-700 dark:text-blue-400', text: 'LinkedIn', external: true },
     { href: site.hackerrank, icon: 'fab fa-hackerrank text-green-500', text: 'HackerRank', external: true },
     { href: site.github, icon: 'fab fa-github text-slate-900 dark:text-white', text: 'GitHub', external: true },
 ];
 const chipClass =
     'flex items-center gap-2 px-4 py-2 glass-card sim-frost backdrop-blur rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-300';
-const buttonClass =
-    'glass-card sim-frost hover:-translate-y-1 transition px-6 py-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm text-slate-700 dark:text-white font-bold flex items-center justify-center gap-2';
+const buttonBase =
+    'hover:-translate-y-1 transition px-6 py-3 rounded-lg border font-bold flex items-center justify-center gap-2';
+const buttonClass = `${buttonBase} glass-card sim-frost border-slate-200 dark:border-slate-700 shadow-sm text-slate-700 dark:text-white`;
+const primaryClass = `${buttonBase} bg-primary hover:bg-blue-700 border-primary text-white shadow-lg shadow-blue-500/20`;
 ---
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse lg:flex-row items-center gap-16 relative z-10">
@@ -92,7 +94,7 @@ const buttonClass =
                     href={b.href}
                     target={b.external ? '_blank' : undefined}
                     rel={b.external ? 'noopener' : undefined}
-                    class={buttonClass}
+                    class={'primary' in b ? primaryClass : buttonClass}
                 >
                     <i class={b.icon}></i> {b.text}
                 </a>
