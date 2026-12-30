@@ -109,6 +109,10 @@ const de: Content = {
                     },
                     { label: 'Flugbuchung', text: 'Flugsuche und -buchung über GDS- und NDC-Anbieter.' },
                     {
+                        label: 'Hotelbuchung',
+                        text: 'Hotelsuche und -buchung mit TL-Lincoln, AirHost, GIATA, EPS und Agoda, Metasuche über Skyscanner und Google sowie ein Hotel-Manager-Panel für Partner.',
+                    },
+                    {
                         label: 'Cloud und SRE',
                         text: 'Cloud-Infrastruktur für das PCI-DSS-konforme globale Payment-Gateway, mit AWS, Terraform, Kubernetes und Argo CD. EKS mit ALB, WAF, Route 53, Auto Scaling und Rolling Updates sowie Archivierung selten genutzter Daten in S3 Glacier.',
                     },

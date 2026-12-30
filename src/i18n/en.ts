@@ -112,6 +112,10 @@ const en = {
                     },
                     { label: 'Airline booking', text: 'Flight search and booking through GDS and NDC providers.' },
                     {
+                        label: 'Hotel booking',
+                        text: 'Hotel search and booking with TL-Lincoln, AirHost, GIATA, EPS and Agoda, meta search on Skyscanner and Google, and a Hotel Manager panel for partners.',
+                    },
+                    {
                         label: 'Cloud and SRE',
                         text: 'Cloud infrastructure for the PCI DSS compliant global payment gateway, with AWS, Terraform, Kubernetes and Argo CD. EKS with ALB, WAF, Route 53, auto scaling and rolling updates, and rarely used data archived to S3 Glacier.',
                     },
