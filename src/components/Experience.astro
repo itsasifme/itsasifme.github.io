@@ -24,6 +24,8 @@ const t = useContent(Astro.props.lang);
             {jobs.map((job, i) => {
                 const j = t.experience.jobs[job.id];
                 const delay = i ? i * 100 : undefined;
+                // Link the logo to the company's website when it still has one
+                const Logo = job.url ? 'a' : 'span';
                 return (
                     <div
                         class={`relative pl-10 border-l-2 ${job.current ? 'border-primary' : 'border-slate-300 dark:border-slate-600'}`}
@@ -38,7 +40,13 @@ const t = useContent(Astro.props.lang);
                             data-aos="fade-left"
                             data-aos-delay={delay}
                         >
-                            <span class={`inline-flex ${job.logo.box} rounded-lg px-3 py-2 mb-4 shadow-sm`}>
+                            <Logo
+                                href={job.url ?? undefined}
+                                target={job.url ? '_blank' : undefined}
+                                rel={job.url ? 'noopener' : undefined}
+                                aria-label={job.url ? `${job.company} ${t.experience.website}` : undefined}
+                                class={`inline-flex ${job.logo.box} rounded-lg px-3 py-2 mb-4 shadow-sm${job.url ? ' hover:opacity-80 transition-opacity' : ''}`}
+                            >
                                 <img
                                     src={job.logo.src}
                                     loading="lazy"
@@ -46,7 +54,7 @@ const t = useContent(Astro.props.lang);
                                     alt={job.logo.alt}
                                     class={job.logo.img}
                                 />
-                            </span>
+                            </Logo>
                             <div class="flex flex-col md:flex-row justify-between items-start mb-2">
                                 <h3 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">
                                     {j.title}{' '}

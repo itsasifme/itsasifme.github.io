@@ -91,6 +91,7 @@ const en = {
 
     experience: {
         title: 'Experience',
+        website: 'website',
         jobs: {
             adventure: {
                 title: 'Assistant Manager (Engineering)',

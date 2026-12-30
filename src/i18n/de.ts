@@ -89,6 +89,7 @@ const de: Content = {
 
     experience: {
         title: 'Berufserfahrung',
+        website: 'Website',
         jobs: {
             adventure: {
                 title: 'Assistant Manager (Engineering)',
