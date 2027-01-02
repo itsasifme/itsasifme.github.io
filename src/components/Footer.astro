@@ -48,7 +48,7 @@ const socials = [
             ))}
         </div>
         <p class="text-slate-500 text-sm">
-            © <span id="year">2026</span> Md Asif Rahman. {t.footer.place}
+            © <span id="year">{new Date().getFullYear()}</span> Md Asif Rahman. {t.footer.place}
         </p>
         <script is:inline>
             document.getElementById('year').textContent = new Date().getFullYear();
