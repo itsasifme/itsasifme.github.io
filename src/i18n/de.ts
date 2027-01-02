@@ -95,7 +95,8 @@ const de: Content = {
                 title: 'Assistant Manager (Engineering)',
                 dates: 'Feb. 2025 – heute',
                 promotions: [
-                    'Senior Software Engineer (Tech Lead) · Apr. 2023 – Jan. 2025',
+                    'Tech Lead · Sept. 2023 – Jan. 2025',
+                    'Senior Software Engineer · Apr. 2023 – Aug. 2023',
                     'Software Engineer · Jan. 2023 – März 2023',
                 ],
                 bullets: [

@@ -97,7 +97,8 @@ const en = {
                 title: 'Assistant Manager (Engineering)',
                 dates: 'Feb 2025 – Present',
                 promotions: [
-                    'Senior Software Engineer (Tech Lead) · Apr 2023 – Jan 2025',
+                    'Tech Lead · Sep 2023 – Jan 2025',
+                    'Senior Software Engineer · Apr 2023 – Aug 2023',
                     'Software Engineer · Jan 2023 – Mar 2023',
                 ],
                 // text is html
