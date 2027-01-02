@@ -121,7 +121,7 @@ const de: Content = {
                     { label: 'Führung', text: 'Teams mit bis zu 30+ Engineers geführt, als Certified ScrumMaster®.' },
                     {
                         label: 'Wachstum',
-                        text: 'Als einer der ersten Engineers ins Unternehmen gekommen und in 4 seiner 6 Entwicklungsteams tätig gewesen.',
+                        text: 'Als einer der ersten Engineers ins Unternehmen gekommen und in 6 seiner 8 Entwicklungsteams tätig gewesen: Flugtickets, Hotel, Mietwagen, Fähre, Global Payment Base sowie Cloud & Infrastruktur.',
                     },
                 ],
             },

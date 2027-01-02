@@ -124,7 +124,7 @@ const en = {
                     { label: 'Leadership', text: 'Led teams of up to 30+ engineers, as a Certified ScrumMaster®.' },
                     {
                         label: 'Growth',
-                        text: "Joined as one of the company's first engineers and worked across 4 of its 6 development teams.",
+                        text: "Joined as one of the company's first engineers and worked across 6 of its 8 development teams: Airticket, Hotel, Rental Car, Ferry, Global Payment Base, and Cloud & Infrastructure.",
                     },
                 ],
             },
