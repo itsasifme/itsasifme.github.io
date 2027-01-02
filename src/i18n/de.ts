@@ -9,7 +9,7 @@ const de: Content = {
             'Lead Backend & Cloud Engineer (7+ Jahre). Ich entwickle skalierbare Web-Apps und APIs mit Go und Laravel, von der Idee bis in die Produktion. Meine Arbeit umfasst Architektur, praktische Entwicklung, Cloud-Infrastruktur, CI/CD und GitOps, derzeit für Reiseplattformen mit Millionen von Nutzern.',
         ogDescription:
             'Lead Backend & Cloud Engineer (7+ Jahre). Ich entwickle skalierbare Web-Apps und APIs mit Go und Laravel, von der Idee bis in die Produktion. Meine Arbeit umfasst Architektur, praktische Entwicklung, Cloud-Infrastruktur, CI/CD und GitOps, derzeit für Reiseplattformen mit Millionen von Nutzern. Voraussetzungen für die Blaue Karte EU erfüllt · Offen für die passende Rolle, remote oder mit Umzug.',
-        ogImageAlt: 'Md Asif Rahman, Lead Backend and Cloud Engineer',
+        ogImageAlt: 'Md Asif Rahman, Lead Backend & Cloud Engineer',
         jobTitle: 'Lead Backend & Cloud Engineer',
         locale: 'de_DE',
         ogImage: '/images/og-de.png',
@@ -49,7 +49,7 @@ const de: Content = {
             mentorship: 'Mentoring',
         },
         emailMe: 'E-Mail',
-        photoAlt: 'Asif Rahman',
+        photoAlt: 'Md Asif Rahman',
         awsCertified: 'AWS-zertifiziert',
         solutionsArchitect: 'Solutions Architect',
         coreStack: 'Kern-Stack',
@@ -95,9 +95,9 @@ const de: Content = {
                 title: 'Assistant Manager (Engineering)',
                 dates: 'Feb. 2025 – heute',
                 promotions: [
-                    'Senior Software Engineer (Tech Lead) · Sept. 2023 – Jan. 2025',
-                    'Senior Software Engineer · Apr. 2023 – Aug. 2023',
-                    'Software Engineer · Jan. 2023 – März 2023',
+                    'Senior Software Engineer (Tech Lead) · Sept. 2023 – Jan. 2025',
+                    'Senior Software Engineer · Apr. 2023 – Aug. 2023',
+                    'Software Engineer · Jan. 2023 – März 2023',
                 ],
                 bullets: [
                     {
@@ -108,10 +108,10 @@ const de: Content = {
                         label: 'Microservices',
                         text: 'Migration des skyticket-Monolithen zu Microservices mit Laravel, Go und AWS, darunter PHP-Services, die mit Nebenläufigkeit in Go neu geschrieben wurden.',
                     },
-                    { label: 'Flugbuchung', text: 'Flugsuche und -buchung über GDS- und NDC-Anbieter.' },
+                    { label: 'Flugbuchung', text: 'Flugsuche und ‑buchung über GDS- und NDC-Anbieter.' },
                     {
                         label: 'Hotelbuchung',
-                        text: 'Hotelsuche und -buchung mit TL-Lincoln, AirHost, GIATA, EPS und Agoda, Hotel-Services in Go mit Kafka und Elasticsearch, Metasuche über Skyscanner und Google sowie ein Hotel-Manager-Panel für Partner.',
+                        text: 'Hotelsuche und ‑buchung mit TL-Lincoln, AirHost, GIATA, EPS und Agoda, Hotel-Services in Go mit Kafka und Elasticsearch, Metasuche über Skyscanner und Google sowie ein Hotel-Manager-Panel für Partner.',
                     },
                     {
                         label: 'Cloud und SRE',
