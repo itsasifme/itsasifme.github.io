@@ -108,12 +108,12 @@ const en = {
                     },
                     {
                         label: 'Microservices',
-                        text: 'Moving the skyticket monolith to microservices with Laravel, Go and AWS, including hotel services in Go with Kafka and Elasticsearch, and PHP services rewritten in Go with concurrency.',
+                        text: 'Moving the skyticket monolith to microservices with Laravel, Go and AWS, including PHP services rewritten in Go with concurrency.',
                     },
                     { label: 'Airline booking', text: 'Flight search and booking through GDS and NDC providers.' },
                     {
                         label: 'Hotel booking',
-                        text: 'Hotel search and booking with TL-Lincoln, AirHost, GIATA, EPS and Agoda, meta search on Skyscanner and Google, and a Hotel Manager panel for partners.',
+                        text: 'Hotel search and booking with TL-Lincoln, AirHost, GIATA, EPS and Agoda, hotel services in Go with Kafka and Elasticsearch, meta search on Skyscanner and Google, and a Hotel Manager panel for partners.',
                     },
                     {
                         label: 'Cloud and SRE',
